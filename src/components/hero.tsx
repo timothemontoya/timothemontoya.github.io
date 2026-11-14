@@ -69,35 +69,30 @@ function Flying({ progress, still }: { progress: MotionValue<number>; still: boo
 
 const ease = [0.2, 0.7, 0.1, 1] as const;
 
+/** Limites des trois temps de l'accueil (avancement du scroll) : le nom, puis la phrase 1, puis la phrase 2. */
+const STAGES = [0.14, 0.58];
+/** Durée de sortie d'un texte : le suivant attend qu'elle soit finie, ils ne se superposent jamais. */
+const OUT = 0.25;
+
 /**
- * Vrai tant que l'avancement du scroll est dans [from, to[. Les textes s'affichent alors
+ * Temps de l'accueil où l'on se trouve (0, 1 ou 2). Un seul texte est affiché à la fois,
  * en entier, avec un fondu en temps (et non au pixel près) : un geste rapide ne les fait
- * pas clignoter, et il n'y a pas de position précise à trouver pour pouvoir les lire.
+ * ni clignoter ni se chevaucher, et il n'y a pas de position précise à trouver pour les lire.
  */
-function useBetween(progress: MotionValue<number>, from: number, to: number) {
-  const inside = (v: number) => v >= from && v < to;
-  const [on, setOn] = useState(() => inside(progress.get()));
-  useMotionValueEvent(progress, "change", (v) => setOn(inside(v)));
-  return on;
+function useStage(progress: MotionValue<number>) {
+  const stageOf = (v: number) => STAGES.filter((s) => v >= s).length;
+  const [stage, setStage] = useState(() => stageOf(progress.get()));
+  useMotionValueEvent(progress, "change", (v) => setStage(stageOf(v)));
+  return stage;
 }
 
-function Beat({
-  progress,
-  range,
-  className,
-  children,
-}: {
-  progress: MotionValue<number>;
-  range: [number, number];
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const on = useBetween(progress, range[0], range[1]);
+/** Bloc de texte affiché seulement pendant son temps. Il entre une fois le précédent sorti. */
+function Beat({ on, className, children, rise = 24 }: { on: boolean; className?: string; children: React.ReactNode; rise?: number }) {
   return (
     <motion.div
       initial={false}
-      animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: on ? 0.7 : 0.35, ease, delay: on ? 0.05 : 0 }}
+      animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: -rise }}
+      transition={on ? { duration: 0.6, ease, delay: OUT } : { duration: OUT, ease: "easeIn" }}
       className={className}
     >
       {children}
@@ -110,8 +105,8 @@ export function Hero() {
   const visible = useInView(section, "0px");
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const intro = useBetween(scrollYProgress, -1, 0.12);
-  const cue = useBetween(scrollYProgress, -1, 0.03);
+  const stage = useStage(scrollYProgress);
+  const intro = stage === 0;
 
   return (
     <section ref={section} id="accueil" aria-label="Présentation" className="relative h-[320vh]">
@@ -136,11 +131,7 @@ export function Hero() {
         </motion.div>
 
         <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-content flex-col justify-end px-gutter pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-20">
-          <motion.div
-            initial={false}
-            animate={intro ? { opacity: 1, y: 0 } : { opacity: 0, y: -40 }}
-            transition={{ duration: intro ? 0.7 : 0.4, ease }}
-          >
+          <Beat on={intro} rise={40}>
             <p className="hud-in label text-fg-2" style={{ animationDelay: "0.4s" }}>
               {site.role} · {site.city}
             </p>
@@ -152,20 +143,16 @@ export function Hero() {
                 </span>
               ))}
             </h1>
-          </motion.div>
+          </Beat>
 
-          <Beat progress={scrollYProgress} range={[0.2, 0.58]} className="absolute inset-x-gutter bottom-[22vh] max-w-xl">
+          <Beat on={stage === 1} className="absolute inset-x-gutter bottom-[22vh] max-w-xl">
             <p className="label text-accent">{t("accueil.phrase1.etiquette")}</p>
             <p className="mt-4 text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.035em]">
               {t("accueil.phrase1")}
             </p>
           </Beat>
 
-          <Beat
-            progress={scrollYProgress}
-            range={[0.6, 2]}
-            className="absolute bottom-[22vh] right-gutter max-w-xl text-right"
-          >
+          <Beat on={stage === 2} className="absolute bottom-[22vh] right-gutter max-w-xl text-right">
             <p className="label text-accent">{t("accueil.phrase2.etiquette")}</p>
             <p className="mt-4 text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.035em]">
               {t("accueil.phrase2")}
@@ -174,7 +161,7 @@ export function Hero() {
 
           <motion.p
             initial={false}
-            animate={{ opacity: cue ? 1 : 0 }}
+            animate={{ opacity: intro ? 1 : 0 }}
             transition={{ duration: 0.4 }}
             className="dots absolute bottom-[calc(2rem+env(safe-area-inset-bottom))] right-gutter text-sm text-fg-2"
           >

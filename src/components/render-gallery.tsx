@@ -284,16 +284,18 @@ export function RenderGallery() {
     <>
       <section id="rendus" data-snap aria-labelledby="rendus-titre">
         <RenderSpiral renders={featured} viewing={open === null ? null : slides[open].render.id} onOpen={openRender}>
-          <div className="relative mx-auto flex w-full max-w-content flex-wrap items-end justify-between gap-x-8 gap-y-4 px-gutter">
+          <div className="mx-auto flex w-full max-w-content flex-wrap items-end justify-between gap-x-8 gap-y-4 px-gutter">
             <div>
               <SectionLabel n="02">{t("rendus.etiquette")}</SectionLabel>
               <h2 id="rendus-titre" className="mt-4 text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.035em] riso">
                 {t("rendus.titre")}
               </h2>
+              {/* Sur téléphone, rappel des deux gestes possibles, sous le titre (le bas reste léger). */}
+              <p className="label mt-4 flex items-center gap-2 text-accent md:hidden">
+                <i aria-hidden className="hud-blink size-1.5 rounded-full bg-accent" />
+                {t("rendus.aide.mobile")}
+              </p>
             </div>
-            <p className="text-[clamp(1.125rem,2vw,1.75rem)] font-medium leading-[0.95] tracking-[-0.03em] riso md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2">
-              {t("rendus.glissez")}
-            </p>
             <p className="hidden max-w-sm text-fg-2 text-pretty md:block">{t("rendus.texte")}</p>
           </div>
         </RenderSpiral>

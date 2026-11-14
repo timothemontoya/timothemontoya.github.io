@@ -189,9 +189,6 @@ Library Blender
 [rendus.titre]
 Rendus 
 
-[rendus.glissez]
-← GLISSEZ →
-
 [rendus.texte]
 Lumière, brouillard, cadrage. Chaque rendu cherche son ambiance, épique ou décalée.
 Voici mes préférés : fais tourner la spirale et clique pour entrer dans l'image.

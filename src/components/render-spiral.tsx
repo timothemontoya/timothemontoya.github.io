@@ -41,6 +41,10 @@ type Motion = {
   zoom: number;
   /** Marge du bas de Safari, mesurée au premier zoom. */
   safe?: number;
+  /** Décalage vertical (px) du centre de l'espace libre entre le titre et le bas, par rapport au centre. */
+  shift: number;
+  /** Hauteur (px) de cet espace libre : les images n'en débordent pas. */
+  room: number;
 };
 
 const vertexShader = /* glsl */ `
@@ -223,10 +227,11 @@ function Planes({
       let k = (((i - m.p) % n) + n) % n;
       if (k > n / 2) k -= n;
 
-      let h = Math.min(vh * 0.62, (vw * 0.9) / ratio);
+      let h = Math.min(vh * 0.62, m.room > 0 ? m.room * 0.94 * unit : vh, (vw * 0.9) / ratio);
       let w = h * ratio;
       let x = k * vw * 0.56;
-      let y = -k * vh * 0.7;
+      // Centré dans l'espace laissé libre par le titre et la légende, pas sur tout l'écran.
+      let y = -k * vh * 0.7 - m.shift * unit;
       let z = -Math.abs(k) * 0.7;
       let ry = -k * 0.32;
       let rz = -k * 0.42;
@@ -324,7 +329,7 @@ export function RenderSpiral({
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const chrome = useRef<HTMLDivElement>(null);
-  const motion = useRef<Motion>({ p: 0, target: 0, vel: 0, dragging: false, x: 0, moved: 0, away: true, speed: 0, hold: HOLD, zoomI: -1, zoomDir: 0, zoom: 0 });
+  const motion = useRef<Motion>({ p: 0, target: 0, vel: 0, dragging: false, x: 0, moved: 0, away: true, speed: 0, hold: HOLD, zoomI: -1, zoomDir: 0, zoom: 0, shift: 0, room: 0 });
   const [front, setFront] = useState(0);
   const visible = useInView(stage);
   const still = useReducedMotion();
@@ -428,6 +433,27 @@ export function RenderSpiral({
     };
   }, []);
 
+  // Mesure l'espace libre entre le titre (haut) et la légende (bas) pour y centrer les images.
+  useEffect(() => {
+    const el = stage.current;
+    const box = chrome.current;
+    if (!el || !box) return;
+    const measure = () => {
+      const [head, foot] = Array.from(box.children);
+      if (!head || !foot) return;
+      const top = el.getBoundingClientRect().top;
+      const a = head.getBoundingClientRect().bottom;
+      const b = foot.getBoundingClientRect().top;
+      motion.current.shift = (a + b) / 2 - top - el.clientHeight / 2;
+      motion.current.room = b - a;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    Array.from(box.children).forEach((c) => ro.observe(c));
+    return () => ro.disconnect();
+  }, []);
+
   const getMotion = useCallback(() => motion.current, []);
   const onZoom = useCallback((e: number) => {
     if (chrome.current) chrome.current.style.opacity = String(1 - e);
@@ -472,11 +498,6 @@ export function RenderSpiral({
               {current.title}
             </p>
             <p className="label mt-2 text-fg-3">{current.note}</p>
-            {/* Sur téléphone, rappel des deux gestes possibles. */}
-            <p className="label mt-3 flex items-center gap-2 text-accent md:hidden">
-              <i aria-hidden className="hud-blink size-1.5 rounded-full bg-accent" />
-              {t("rendus.aide.mobile")}
-            </p>
           </div>
           <div className="pointer-events-auto flex shrink-0 items-center gap-3">
             <p className="label mr-3 hidden text-fg-3 md:block">{t("rendus.aide")}</p>

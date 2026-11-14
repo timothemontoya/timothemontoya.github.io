@@ -70,12 +70,16 @@ const fragmentShader = /* glsl */ `
 
     // À l'accueil, une flaque se forme derrière le modèle 3D : il a l'air d'en sortir.
     vec2 pool = (p - vec2(uRes.x * 0.66, uRes.y * 0.47)) / uRes.y;
-    v += uFocus * 0.13 * exp(-dot(pool, pool) * 5.0);
+    v += uFocus * 0.06 * exp(-dot(pool, pool) * 5.0);
+    // Et une tache très légère en haut à gauche, pour que ce coin ne reste pas vide.
+    // Ses bords suivent le bruit, comme les autres taches.
+    vec2 corner = (p - vec2(uRes.x * 0.16, uRes.y * 0.36)) / uRes.y + (warp - 0.5) * 0.35;
+    v += uFocus * 0.12 * exp(-dot(corner, corner) * 9.0);
 
     // Salle de projection : l'encre se concentre derrière le modèle, jusqu'au magenta au centre,
     // pour qu'un modèle clair s'en détache. Les bords suivent le bruit, comme les autres taches.
     vec2 room = (p - uPool.xy) / uPool.z + (warp - 0.5) * 0.55;
-    v += uPool.w * 0.55 * exp(-dot(room, room) * 1.7);
+    v += uPool.w * 0.42 * exp(-dot(room, room) * 1.7);
 
     // La souris remue l'encre : un trait fin qui fonce légèrement la tache puis s'évapore.
     // Le bruit le déforme à peine, pour qu'il reste fluide.
@@ -194,9 +198,10 @@ function Field({ still }: { still: boolean }) {
 export function Backdrop() {
   const still = useReducedMotion();
   return (
-    // Hauteur « grand écran » (100lvh) et non celle de la fenêtre : sur iPhone, le décor passe
-    // aussi sous la barre d'adresse flottante de Safari au lieu de laisser une bande unie.
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[calc(100lvh+env(safe-area-inset-bottom))] min-h-dvh">
+    // Hauteur « grand écran » (100lvh) et non celle de la fenêtre. Sur téléphone, Safari ne
+    // dessine les éléments fixes que jusqu'au-dessus de sa barre flottante : le décor déborde
+    // en dessous (9rem) pour qu'on le voie aussi à travers la barre au lieu d'une bande unie.
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[calc(100lvh+env(safe-area-inset-bottom))] min-h-dvh pointer-coarse:h-[calc(100lvh+9rem)]">
       <Canvas dpr={[1, 1.5]} flat gl={{ antialias: false, alpha: false, powerPreference: "low-power" }}>
         <Field still={still} />
       </Canvas>
