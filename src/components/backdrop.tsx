@@ -3,7 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { useReducedMotion } from "@/lib/use-media";
+import { useCoarsePointer, useReducedMotion } from "@/lib/use-media";
 
 /** Nombre de points gardés en mémoire pour la traînée d'encre de la souris. */
 const TRAIL = 28;
@@ -14,9 +14,18 @@ const vertexShader = /* glsl */ `
   }
 `;
 
-const fragmentShader = /* glsl */ `
+// Le fond est dessiné en deux temps (voir Field) :
+// 1. « fieldShader » calcule l'encre (bruit, flaques, traînée), à demi-résolution : c'est le
+//    calcul lourd, et ces taches sont très douces, rien ne se perd.
+// 2. « fragmentShader » relit cette encre, lissée, et pose la trame et le grain à pleine
+//    résolution : le dessin reste net, identique à avant, pour bien moins de calcul.
+
+/** `trail` : avec la traînée de la souris (absente sur écran tactile, où elle coûte sans servir). */
+const fieldShader = (trail: boolean) => /* glsl */ `
   uniform vec2 uRes;
-  uniform float uDpr;
+  // Taille d'un texel de l'encre en pixels CSS, et hauteur de l'encre en texels.
+  uniform vec2 uScale;
+  uniform float uLowH;
   uniform float uTime;
   uniform float uScroll;
   uniform float uFocus;
@@ -47,18 +56,9 @@ const fragmentShader = /* glsl */ `
     return v;
   }
 
-  // Matrice de Bayer 4 × 4 : le seuil qui donne la trame du tramage.
-  float bayer2(vec2 a) {
-    a = floor(a);
-    return fract(a.x / 2.0 + a.y * a.y * 0.75);
-  }
-  float bayer4(vec2 a) {
-    return bayer2(0.5 * a) * 0.25 + bayer2(a);
-  }
-
   void main() {
-    // Position en pixels, origine en haut à gauche.
-    vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+    // Position en pixels CSS, origine en haut à gauche.
+    vec2 p = vec2(gl_FragCoord.x, uLowH - gl_FragCoord.y) * uScale;
     vec2 uv = p / uRes.y;
     uv.y += uScroll;
 
@@ -83,12 +83,63 @@ const fragmentShader = /* glsl */ `
 
     // La souris remue l'encre : un trait fin qui fonce légèrement la tache puis s'évapore.
     // Le bruit le déforme à peine, pour qu'il reste fluide.
-    float ink = 0.0;
+    ${
+      trail
+        ? `float ink = 0.0;
     for (int i = 0; i < ${TRAIL}; i++) {
       vec2 d = (p - uTrail[i].xy) / uRes.y + (warp - 0.5) * 0.03;
       ink += uTrail[i].z * exp(-dot(d, d) * 900.0);
     }
-    v += smoothstep(0.5, 5.0, ink) * 0.24;
+    v += smoothstep(0.5, 5.0, ink) * 0.24;`
+        : ""
+    }
+
+    // Encre rangée sur deux canaux 8 bits (partie haute, partie basse) : assez précis pour
+    // que les seuils de la trame ne fassent pas d'escaliers.
+    float e = clamp(v * 0.5, 0.0, 0.99998);
+    float hi = floor(e * 255.0) / 255.0;
+    gl_FragColor = vec4(hi, fract(e * 255.0), 0.0, 1.0);
+  }
+`;
+
+const fragmentShader = /* glsl */ `
+  uniform vec2 uRes;
+  uniform float uDpr;
+  uniform sampler2D uField;
+  // Taille de l'encre en texels.
+  uniform vec2 uLow;
+
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+  }
+
+  // Matrice de Bayer 4 × 4 : le seuil qui donne la trame du tramage.
+  float bayer2(vec2 a) {
+    a = floor(a);
+    return fract(a.x / 2.0 + a.y * a.y * 0.75);
+  }
+  float bayer4(vec2 a) {
+    return bayer2(0.5 * a) * 0.25 + bayer2(a);
+  }
+
+  float ink(vec2 c) {
+    vec4 t = texture2D(uField, c);
+    return (t.r + t.g / 255.0) * 2.0;
+  }
+
+  void main() {
+    // Position en pixels, origine en haut à gauche.
+    vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+
+    // Encre lissée entre les quatre texels voisins (lissage fait ici : celui de la carte
+    // graphique mélangerait les deux canaux).
+    vec2 st = gl_FragCoord.xy / (uRes * uDpr) * uLow - 0.5;
+    vec2 i = floor(st);
+    vec2 f = fract(st);
+    vec2 a = (i + 0.5) / uLow;
+    vec2 dx = vec2(1.0 / uLow.x, 0.0);
+    vec2 dy = vec2(0.0, 1.0 / uLow.y);
+    float v = mix(mix(ink(a), ink(a + dx), f.x), mix(ink(a + dy), ink(a + dx + dy), f.x), f.y);
     v = smoothstep(0.50, 0.82, v);
 
     // Réduction à quelques teintes, tramée.
@@ -107,39 +158,116 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-function Field({ still }: { still: boolean }) {
+/** L'encre est calculée sur une grille de LOW pixels CSS de côté (voir les shaders). */
+const LOW = 2;
+
+type Ink = ReturnType<typeof makeInk>;
+
+/** Passe d'encre : sa propre scène, rendue dans une texture avant l'image affichée. */
+function makeInk(trail: boolean) {
+  const target = new THREE.WebGLRenderTarget(1, 1, {
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    depthBuffer: false,
+    stencilBuffer: false,
+  });
+  const uniforms = {
+    uRes: { value: new THREE.Vector2(1, 1) },
+    uScale: { value: new THREE.Vector2(LOW, LOW) },
+    uLowH: { value: 1 },
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uFocus: { value: 0 },
+    uPool: { value: new THREE.Vector4(-9999, -9999, 1, 0) },
+    uTrail: { value: Array.from({ length: TRAIL }, () => new THREE.Vector3(-9999, -9999, 0)) },
+  };
+  const material = new THREE.ShaderMaterial({ vertexShader, fragmentShader: fieldShader(trail), uniforms, depthTest: false, depthWrite: false });
+  const geometry = new THREE.PlaneGeometry(1, 1);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.frustumCulled = false;
+  const scene = new THREE.Scene();
+  scene.add(mesh);
+  const dispose = () => {
+    target.dispose();
+    material.dispose();
+    geometry.dispose();
+  };
+  return { target, uniforms, scene, camera: new THREE.OrthographicCamera(), dispose };
+}
+
+type Point = { x: number; y: number };
+
+/**
+ * Traînée : chaque point s'efface vite ; le pinceau rattrape la souris en douceur et pose
+ * un point tous les quelques pixels (le plus ancien est recyclé), d'où un trait continu.
+ */
+function advanceTrail(trail: THREE.Vector3[], dt: number, at: Point | null, brush: { current: Point | null }, head: { current: number }) {
+  const fade = Math.exp(-dt * 2.6);
+  for (const point of trail) point.z *= fade;
+  if (!at) return;
+  const b = (brush.current ??= { ...at });
+  const k = 1 - Math.exp(-dt * 14);
+  b.x += (at.x - b.x) * k;
+  b.y += (at.y - b.y) * k;
+  const last = trail[head.current];
+  const gap = Math.hypot(b.x - last.x, b.y - last.y);
+  if (gap > 9) {
+    head.current = (head.current + 1) % TRAIL;
+    // Plus le geste est rapide, plus le trait est léger : il ne fait plus de grosses flaques.
+    trail[head.current].set(b.x, b.y, Math.min(1, 0.55 + 6 / gap));
+  }
+}
+
+function Field({ still, touch }: { still: boolean; touch: boolean }) {
+  const trailOn = !still && !touch;
   const material = useRef<THREE.ShaderMaterial>(null);
+  const ink = useRef<Ink | null>(null);
+  useEffect(() => {
+    const created = makeInk(trailOn);
+    ink.current = created;
+    return () => {
+      ink.current = null;
+      created.dispose();
+    };
+  }, [trailOn]);
   const uniforms = useMemo(
     () => ({
       uRes: { value: new THREE.Vector2(1, 1) },
       uDpr: { value: 1 },
-      uTime: { value: 0 },
-      uScroll: { value: 0 },
-      uFocus: { value: 0 },
-      uPool: { value: new THREE.Vector4(-9999, -9999, 1, 0) },
-      uTrail: { value: Array.from({ length: TRAIL }, () => new THREE.Vector3(-9999, -9999, 0)) },
+      uField: { value: null as THREE.Texture | null },
+      uLow: { value: new THREE.Vector2(1, 1) },
     }),
     [],
   );
 
-  // Dernière position connue de la souris (ou du doigt), en pixels.
-  const pointer = useRef<{ x: number; y: number } | null>(null);
+  // Dernière position connue de la souris, en pixels.
+  const pointer = useRef<Point | null>(null);
   // Pinceau : il suit la souris avec un peu de retard, ce qui arrondit les mouvements brusques.
-  const brush = useRef<{ x: number; y: number } | null>(null);
+  const brush = useRef<Point | null>(null);
   const head = useRef(0);
   useEffect(() => {
-    if (still) return;
+    if (!trailOn) return;
     const onMove = (e: PointerEvent) => (pointer.current = { x: e.clientX, y: e.clientY });
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [still]);
+  }, [trailOn]);
 
   useFrame((state, delta) => {
-    const u = material.current?.uniforms;
-    if (!u) return;
+    const shown = material.current?.uniforms;
+    const k = ink.current;
+    if (!shown || !k) return;
+    const u = k.uniforms;
     const { width, height } = state.size;
+    shown.uRes.value.set(width, height);
+    shown.uDpr.value = state.viewport.dpr;
+    shown.uField.value = k.target.texture;
     u.uRes.value.set(width, height);
-    u.uDpr.value = state.viewport.dpr;
+    const lw = Math.max(1, Math.ceil(width / LOW));
+    const lh = Math.max(1, Math.ceil(height / LOW));
+    if (k.target.width !== lw || k.target.height !== lh) k.target.setSize(lw, lh);
+    u.uScale.value.set(width / lw, height / lh);
+    u.uLowH.value = lh;
+    shown.uLow.value.set(lw, lh);
     // Le décor suit la page, un peu moins vite qu'elle : il a l'air posé derrière.
     u.uScroll.value = (window.scrollY / height) * 0.35;
     // La flaque derrière le modèle n'existe qu'en haut de la page d'accueil, sur grand écran.
@@ -148,7 +276,7 @@ function Field({ still }: { still: boolean }) {
 
     // Flaque de la salle : suit la salle à l'écran et se répand quand sa lampe s'allume.
     const dt = Math.min(0.05, delta);
-    const pool = u.uPool.value as THREE.Vector4;
+    const pool = u.uPool.value;
     const room = document.querySelector<HTMLElement>("[data-ink-pool]");
     const r = room?.getBoundingClientRect();
     const onScreen = !!r && r.bottom > 0 && r.top < height;
@@ -158,28 +286,13 @@ function Field({ still }: { still: boolean }) {
       const radius = Math.min(r.height * 0.36, r.width * 0.4);
       pool.set(r.left + r.width / 2, r.top + r.height * 0.5, radius * (0.55 + 0.45 * pool.w), pool.w);
     }
-    if (still) return;
-    u.uTime.value += dt;
+    if (!still) u.uTime.value += dt;
+    if (trailOn) advanceTrail(u.uTrail.value, dt, pointer.current, brush, head);
 
-    // Traînée : chaque point s'efface vite ; le pinceau rattrape la souris en douceur et pose
-    // un point tous les quelques pixels (le plus ancien est recyclé), d'où un trait continu.
-    const trail = u.uTrail.value as THREE.Vector3[];
-    const fade = Math.exp(-dt * 2.6);
-    for (const point of trail) point.z *= fade;
-    const at = pointer.current;
-    if (at) {
-      const b = (brush.current ??= { ...at });
-      const k = 1 - Math.exp(-dt * 14);
-      b.x += (at.x - b.x) * k;
-      b.y += (at.y - b.y) * k;
-      const last = trail[head.current];
-      const gap = Math.hypot(b.x - last.x, b.y - last.y);
-      if (gap > 9) {
-        head.current = (head.current + 1) % TRAIL;
-        // Plus le geste est rapide, plus le trait est léger : il ne fait plus de grosses flaques.
-        trail[head.current].set(b.x, b.y, Math.min(1, 0.55 + 6 / gap));
-      }
-    }
+    // Passe d'encre, puis r3f dessine l'image affichée (trame et grain).
+    state.gl.setRenderTarget(k.target);
+    state.gl.render(k.scene, k.camera);
+    state.gl.setRenderTarget(null);
   });
 
   return (
@@ -197,13 +310,14 @@ function Field({ still }: { still: boolean }) {
  */
 export function Backdrop() {
   const still = useReducedMotion();
+  const touch = useCoarsePointer();
   return (
     // Hauteur « grand écran » (100lvh) et non celle de la fenêtre. Sur téléphone, Safari ne
     // dessine les éléments fixes que jusqu'au-dessus de sa barre flottante : le décor déborde
     // en dessous (9rem) pour qu'on le voie aussi à travers la barre au lieu d'une bande unie.
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[calc(100lvh+env(safe-area-inset-bottom))] min-h-dvh pointer-coarse:h-[calc(100lvh+9rem)]">
       <Canvas dpr={[1, 1.5]} flat gl={{ antialias: false, alpha: false, powerPreference: "low-power" }}>
-        <Field still={still} />
+        <Field still={still} touch={touch} />
       </Canvas>
     </div>
   );
