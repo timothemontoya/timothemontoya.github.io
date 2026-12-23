@@ -1,0 +1,24 @@
+Copyright (c) 2021-2026 Timothé Montoya. Tous droits réservés.
+
+Le code, les textes, les modèles 3D (.glb), les rendus, les images, les films et
+le son de ce dépôt appartiennent à Timothé Montoya, sauf mention contraire
+ci-dessous. Les voir en ligne ou dans ce dépôt ne donne aucun droit de les
+copier, modifier, redistribuer, vendre, ni de les utiliser pour entraîner un
+modèle d'intelligence artificielle, sans son accord écrit.
+
+Éléments qui restent à leurs auteurs :
+- polices Geist, Geist Mono et Doto : licence SIL Open Font 1.1 (src/fonts/OFL.txt) ;
+- mesures de recul d'armes (src/components/recoil-scene.tsx) : projet apex-recoil,
+  licence Apache 2.0 ;
+- bibliothèques npm : chacune sous sa propre licence (voir package.json) ;
+- marques, personnages, logos et affiches visibles dans certaines scènes
+  (Star Wars, Nintendo, NASA, etc.) : à leurs propriétaires respectifs.
+
+----------------------------------------------------------------------------
+
+Copyright (c) 2021-2026 Timothé Montoya. All rights reserved.
+
+The code, texts, 3D models, renders, images, films and sound in this repository
+belong to Timothé Montoya, except for the items listed above. Being able to view
+them does not grant any right to copy, modify, redistribute, sell, or use them
+to train an artificial intelligence model without his written permission.

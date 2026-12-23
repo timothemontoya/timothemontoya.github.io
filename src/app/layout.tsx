@@ -1,32 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Doto, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Backdrop } from "@/components/backdrop";
 import { Nav } from "@/components/nav";
 import { Preloader } from "@/components/preloader";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { site } from "@/content/site";
+import { locale, t } from "@/content/textes";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+// Polices livrées avec le site (src/fonts/, licence SIL Open Font) : rien n'est demandé à Google.
+const geistSans = localFont({ src: "../fonts/Geist.woff2", variable: "--font-geist-sans", weight: "100 900" });
+const geistMono = localFont({ src: "../fonts/GeistMono.woff2", variable: "--font-geist-mono", weight: "100 900" });
 // Police à points pour les numéros et les très courts libellés (classe « dots »).
-const doto = Doto({
-  variable: "--font-doto",
-  subsets: ["latin"],
-  axes: ["ROND"],
-});
+const doto = localFont({ src: "../fonts/Doto.woff2", variable: "--font-doto", weight: "100 900", preload: false });
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
-  description: site.pitch,
+  metadataBase: new URL(site.url),
+  title: t("seo.titre"),
+  description: t("seo.description"),
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
   // Nom sous l'icône quand le site est ajouté à l'écran d'accueil de l'iPhone
   // (l'icône elle-même : app/apple-icon.png).
   appleWebApp: { title: site.name, statusBarStyle: "default" },
@@ -41,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} ${doto.variable} antialiased`}>
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} ${doto.variable} antialiased`}>
       <body className="min-h-dvh">
         <Backdrop />
         <Preloader />
@@ -50,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{".rise,.hud-in{animation-play-state:running!important}"}</style>
         </noscript>
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-fg focus:px-3 focus:py-2 focus:text-ink-0">
-          Aller au contenu
+          {t("aria.contenu")}
         </a>
         <SmoothScroll>
           <Nav />

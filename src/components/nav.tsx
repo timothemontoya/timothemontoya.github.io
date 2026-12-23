@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { t } from "@/content/textes";
 import { useReducedMotion } from "@/lib/use-media";
+import { LangSwitch } from "./lang-switch";
 import { useScrollToSection } from "./smooth-scroll";
 
 // Les numéros du menu (00, 01…) sont ceux affichés en tête de chaque section de l'accueil.
@@ -63,10 +64,10 @@ export function Nav() {
 
   return (
     <header>
-      <nav aria-label="Navigation principale">
+      <nav aria-label={t("aria.navigation")}>
         <div className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b pt-[env(safe-area-inset-top)] from-ink-0 via-ink-0/70 to-transparent">
           <div className="mx-auto flex max-w-content items-center justify-between px-gutter py-5">
-            <Link href="/" onClick={(e) => go(e, "/")} className="label text-fg" aria-label={`Accueil, ${site.name}`}>
+            <Link href="/" onClick={(e) => go(e, "/")} className="label text-fg" aria-label={t("aria.accueil", { nom: site.name })}>
               {site.name}
               <span className="text-accent">.</span>
             </Link>
@@ -78,6 +79,7 @@ export function Nav() {
               >
                 {t("menu.parler")}
               </Link>
+              <LangSwitch />
               <button
                 ref={toggle}
                 type="button"

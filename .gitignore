@@ -48,3 +48,6 @@ waveletNoiseTile.bin
 
 # Lanceur local (Windows)
 lancer-site.bat
+
+# Construction de la version anglaise
+/.out-en/

@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactSection } from "@/components/contact-section";
+import { Film } from "@/components/film";
 import { Game2048 } from "@/components/game-2048";
 import { Media } from "@/components/media";
 import { Reveal } from "@/components/reveal";
 import { getProject, projects } from "@/content/projects";
 import { site } from "@/content/site";
+import { pageMeta, videoData } from "@/lib/seo";
 import { t } from "@/content/textes";
 
 export function generateStaticParams() {
@@ -17,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projets/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  return p ? pageMeta({ path: `/projets/${slug}/`, title: `${p.title} · ${p.kicker}`, description: p.seo, image: p.og, imageAlt: p.cover.alt }) : {};
 }
 
 export default function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
@@ -39,6 +41,7 @@ async function Project({ params }: { params: PageProps<"/projets/[slug]">["param
 
   return (
     <>
+      {p.film && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoData(p, p.film)) }} />}
       <article>
         <header className="mx-auto max-w-content px-gutter pb-16 pt-36 md:pt-48">
           <Reveal>
@@ -55,9 +58,13 @@ async function Project({ params }: { params: PageProps<"/projets/[slug]">["param
         </header>
 
         <Reveal className="mx-auto max-w-content px-gutter">
-          <div className="relative overflow-hidden rounded-[10px] bg-ink-1" style={{ aspectRatio: String(Math.max(p.cover.ratio, 16 / 10)) }}>
-            <Media media={p.cover} priority sizes="(max-width: 1600px) 100vw, 1600px" />
-          </div>
+          {p.film ? (
+            <Film film={p.film} />
+          ) : (
+            <div className="relative overflow-hidden rounded-[10px] bg-ink-1" style={{ aspectRatio: String(Math.max(p.cover.ratio, 16 / 10)) }}>
+              <Media media={p.cover} priority sizes="(max-width: 1600px) 100vw, 1600px" />
+            </div>
+          )}
         </Reveal>
 
         <div className="mx-auto grid max-w-content gap-12 px-gutter py-24 md:grid-cols-12 md:py-32">

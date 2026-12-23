@@ -9,8 +9,10 @@
   --line: rgb(21 18 27 / 0.17);
   --fg: #15121b;
   --fg-2: #37323f;
-  --fg-3: #5f5968;
-  --accent: #7a1fe6;
+  --fg-3: #534d5c;
+  --accent: #6d17d3;
+  /* Halo couleur papier derrière les petits textes : ils restent lisibles sur les taches violettes. */
+  --halo: 0 0 1px var(--ink-0), 0 0 3px var(--ink-0), 0 0 6px var(--ink-0), 0 0 10px var(--ink-0), 0 0 16px var(--ink-0);
   --gutter: clamp(16px, 4vw, 48px);
   --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
   color-scheme: light;
@@ -25,7 +27,8 @@
   --line: #26262a;
   --fg: #f2f2f0;
   --fg-2: #9a9ca3;
-  --fg-3: #5d6068;
+  --fg-3: #858890;
+  --halo: none;
   --accent: #cf6bff;
   color: var(--fg);
 }
@@ -76,6 +79,7 @@ body {
   line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-shadow: var(--halo);
 }
 
 /* Affichage matriciel (police Doto) : numéros et mots très courts uniquement. */
@@ -86,12 +90,24 @@ body {
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-shadow: var(--halo);
 }
 
 /* Encre nette, détourée par un léger halo couleur papier : les grands titres restent lisibles
    quand une tache violette passe derrière eux, sans effet de relief. */
 @utility riso {
   text-shadow: 0 0 0.35em color-mix(in srgb, var(--ink-0) 75%, transparent);
+}
+
+/* Petit texte posé directement sur le décor : une bande couleur papier derrière lui, comme une
+   étiquette imprimée, pour qu'il se lise aussi sur les taches les plus denses. */
+@utility strip {
+  background: var(--ink-0);
+  box-shadow: 0 0 0 0.35em var(--ink-0);
+  border-radius: 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-shadow: none;
 }
 
 @utility display {

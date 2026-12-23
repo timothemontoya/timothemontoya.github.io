@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import { t } from "@/content/textes";
 import { Typewriter } from "./effects";
@@ -50,6 +51,9 @@ export function ContactSection() {
           <span>
             {site.name} — {t("contact.droits")} ©{new Date().getFullYear()}
           </span>
+          <Link href="/mentions" className="transition-colors duration-300 hover:text-fg">
+            {t("contact.mentions")}
+          </Link>
           <span>{t("contact.pied")}</span>
         </div>
       </div>

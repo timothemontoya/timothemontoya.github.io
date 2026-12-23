@@ -5,8 +5,11 @@ import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { renders, spiral, type Render, type Shot } from "@/content/renders";
-import { t } from "@/content/textes";
+import { list, t } from "@/content/textes";
 import { asset } from "@/lib/asset";
+import { useInView } from "@/lib/use-in-view";
+import { useReducedMotion } from "@/lib/use-media";
+import { cn } from "@/lib/utils";
 import { RenderSpiral } from "./render-spiral";
 import { SectionLabel } from "./section-label";
 
@@ -44,6 +47,21 @@ function ShotMedia({
       onLoadedData={onReady}
       onError={onReady}
     />
+  );
+}
+
+/** Vignette de la frise : image légère ; une vidéo ne se charge et ne tourne que si elle est à l'écran. */
+function Thumb({ shot, alt, className }: { shot: Shot; alt: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const visible = useInView(ref, "100px");
+  const still = useReducedMotion();
+  return (
+    <span ref={ref} className="absolute inset-0">
+      <Image src={asset(shot.thumb)} alt={alt} fill sizes="280px" className={className} />
+      {shot.kind === "video" && visible && !still && (
+        <video src={asset(shot.src)} aria-hidden className={cn("absolute inset-0", className)} autoPlay muted loop playsInline />
+      )}
+    </span>
   );
 }
 
@@ -102,7 +120,8 @@ function Lightbox({ at, instant, onClose, onMove }: { at: number; instant?: bool
           {String(at + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
         </p>
         <button ref={close} type="button" onClick={onClose} className="label rounded-md border border-line px-3 py-2 text-fg-2 transition-colors hover:border-fg-3 hover:text-fg">
-          Fermer<span className="hidden md:inline"> · Échap</span>
+          {t("visionneuse.fermer")}
+          <span className="hidden md:inline"> · {t("visionneuse.touche")}</span>
         </button>
       </div>
 
@@ -123,7 +142,7 @@ function Lightbox({ at, instant, onClose, onMove }: { at: number; instant?: bool
           >
             <ShotMedia
               shot={shot}
-              alt={`${render.title}, ${render.note}`}
+              alt={render.alt}
               sizes="100vw"
               className="h-full w-full object-contain"
               onReady={() => setShownSrc(shot.src)}
@@ -140,7 +159,7 @@ function Lightbox({ at, instant, onClose, onMove }: { at: number; instant?: bool
         )}
         <button
           type="button"
-          aria-label="Image précédente"
+          aria-label={t("aria.image.precedente")}
           onClick={(e) => {
             e.stopPropagation();
             onMove(-1);
@@ -151,7 +170,7 @@ function Lightbox({ at, instant, onClose, onMove }: { at: number; instant?: bool
         </button>
         <button
           type="button"
-          aria-label="Image suivante"
+          aria-label={t("aria.image.suivante")}
           onClick={(e) => {
             e.stopPropagation();
             onMove(1);
@@ -177,7 +196,7 @@ function Lightbox({ at, instant, onClose, onMove }: { at: number; instant?: bool
   );
 }
 
-const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const MONTHS = list("mois");
 
 /** Rendus regroupés par année, du plus ancien au plus récent. */
 const years = Object.entries(
@@ -224,12 +243,11 @@ function Timeline({ onOpen }: { onOpen: (ri: number) => void }) {
                 const month = MONTHS[Number(r.date.slice(5, 7)) - 1];
                 return (
                   <li key={r.title}>
-                    <button type="button" onClick={() => onOpen(ri)} className="group block w-full cursor-zoom-in text-left" aria-label={`Voir « ${r.title} » en grand`}>
+                    <button type="button" onClick={() => onOpen(ri)} className="group block w-full cursor-zoom-in text-left" aria-label={t("aria.rendu.voir", { titre: r.title })}>
                       <span className="relative block aspect-[4/3] overflow-hidden rounded-[8px] bg-ink-1">
-                        <ShotMedia
+                        <Thumb
                           shot={cover}
-                          alt={r.title}
-                          sizes="(max-width: 768px) 45vw, 18vw"
+                          alt={r.alt}
                           className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out-cine group-hover:scale-[1.05]"
                         />
                       </span>

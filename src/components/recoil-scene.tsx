@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { t } from "@/content/textes";
 import { useInView } from "@/lib/use-in-view";
 import { useReducedMotion } from "@/lib/use-media";
 
@@ -154,10 +155,10 @@ export function RecoilScene({ label }: { label: string }) {
       </div>
       <div className="label pointer-events-none absolute bottom-5 left-5 flex flex-wrap gap-x-5 gap-y-2 text-fg-2">
         <span className="flex items-center gap-2">
-          <i className="size-2 rounded-full bg-[#c9d0ff]" /> Recul
+          <i className="size-2 rounded-full bg-[#c9d0ff]" /> {t("recul.recul")}
         </span>
         <span className="flex items-center gap-2">
-          <i className="size-2 rounded-full bg-accent" /> Souris
+          <i className="size-2 rounded-full bg-accent" /> {t("recul.souris")}
         </span>
       </div>
     </div>

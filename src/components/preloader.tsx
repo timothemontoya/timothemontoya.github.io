@@ -5,8 +5,9 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { heroSlug, models } from "@/content/models";
 import { t } from "@/content/textes";
 import { markSiteReady } from "@/lib/site-ready";
-import { fetchModel, modelProgress, subscribeModels, whenModelReady } from "./three/model";
-import { whenWarm } from "./three/warmup";
+import { fetchModel, modelProgress, subscribeModels, whenModelReady } from "@/lib/models-loading";
+import { whenWarm } from "@/lib/warmup";
+import { hasWebGL, whenWebGLFails } from "@/lib/webgl";
 
 const hero = models.find((m) => m.slug === heroSlug) ?? models[0];
 
@@ -37,7 +38,7 @@ export function Preloader() {
     let fonts = false;
     const start = performance.now();
     const paint = () => {
-      const p = home ? Math.max(0, modelProgress(hero.file)) : 1;
+      const p = home && hasWebGL() ? Math.max(0, modelProgress(hero.file)) : 1;
       const k = 0.08 + (fonts ? 0.17 : 0) + 0.75 * p;
       if (bar.current) bar.current.style.transform = `scaleX(${k})`;
     };
@@ -50,7 +51,8 @@ export function Preloader() {
     });
     const wait = (s: number) => new Promise<void>((r) => setTimeout(r, s * 1000));
     let cancelled = false;
-    const model = home ? whenModelReady(hero.file) : Promise.resolve();
+    // Sans 3D (ou si elle tombe en panne), il n'y a pas de modèle à attendre.
+    const model = home ? Promise.race([whenModelReady(hero.file), whenWebGLFails()]) : Promise.resolve();
     // Préparation des scènes une fois le modèle arrivé ; elle ne peut pas retenir l'écran plus de 4 s.
     const scenes = model.then(() => Promise.race([whenWarm(), wait(4)]));
     Promise.race([Promise.all([fontsReady, scenes, wait(MIN)]), wait(MAX)]).then(async () => {

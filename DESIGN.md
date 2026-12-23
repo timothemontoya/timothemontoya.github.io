@@ -29,8 +29,8 @@ Caractéristiques :
 | Filet | `--line` | encre à 17 % |
 | Texte principal | `--fg` | `#15121b` |
 | Texte secondaire | `--fg-2` | `#37323f` |
-| Texte discret | `--fg-3` | `#5f5968` |
-| Accent violet | `--accent` | `#7a1fe6` |
+| Texte discret | `--fg-3` | `#534d5c` |
+| Accent violet | `--accent` | `#6d17d3` |
 
 Taches du fond, du plus clair au plus dense : lilas `#e3d5f2`, violet `#be8ffb`, violet vif
 `#9c3df5`, magenta `#c921e6`.
@@ -94,6 +94,10 @@ jamais pour une phrase.
 - **Écran de chargement** : le mot « Chargement » en points et une barre, un peu plus d'une
   seconde, uniquement à l'ouverture du site. Tout en CSS.
 - **Étiquette de section** : numéro en points, filet de 32px, libellé en mono.
+- **Petits textes sur le fond** : `label` et `dots` ont un halo couleur papier (`--halo`), et ceux
+  posés directement sur le décor une bande papier (`strip`), pour rester lisibles sur le violet.
+- **Sans 3D** : chaque scène passe par `components/scene.tsx`, qui met une image fixe
+  (`public/repli/`) si WebGL manque ou plante.
 - **Bloc téléchargement** : carte `--ink-1`. Bouton plein quand le
   fichier existe, pastille « Bientôt disponible » en pointillés sinon. Le bloc de dons
   n'apparaît que si un lien est renseigné.

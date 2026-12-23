@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { projects } from "@/content/projects";
-import { t } from "@/content/textes";
+import { locale, t } from "@/content/textes";
 import { useCoarsePointer, useReducedMotion } from "@/lib/use-media";
 import { cn } from "@/lib/utils";
 import { Media } from "./media";
@@ -138,9 +138,9 @@ export function ProjectsSection() {
                 </div>
                 <div className="flex flex-col">
                   <p className="label text-fg-3">
-                    {t("projets.role")} : <span className="text-fg-2">{p.role}</span>
+                    {t("projets.role")}{locale === "en" ? ":" : " :"} <span className="text-fg-2">{p.role}</span>
                   </p>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={t("aria.technologies")}>
                     {p.stack.slice(0, 5).map((s) => (
                       <li key={s} className="rounded-md border border-line px-2.5 py-1 text-xs text-fg-2">
                         {s}

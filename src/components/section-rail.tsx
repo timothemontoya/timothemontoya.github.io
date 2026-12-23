@@ -41,7 +41,7 @@ export function SectionRail() {
   }, []);
 
   return (
-    <nav aria-label="Sections de la page" className="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block">
+    <nav aria-label={t("aria.sections")} className="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block">
       <ol className="flex flex-col items-end gap-3">
         {stops.map((s, i) => (
           <li key={s.id}>

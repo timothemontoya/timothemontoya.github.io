@@ -1,77 +1,25 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
-import { easing } from "maath";
 import { AnimatePresence, motion } from "motion/react";
-import { type RefObject, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import { models, type Model as ModelInfo } from "@/content/models";
+import dynamic from "next/dynamic";
+import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { models } from "@/content/models";
+import { asset } from "@/lib/asset";
+import { fetchModel, useModelLoading } from "@/lib/models-loading";
+import { type Poses, poseOf } from "@/lib/poses";
+import { holdLoading } from "@/lib/warmup";
+import { useWebGL } from "@/lib/webgl";
 import { cn } from "@/lib/utils";
 import { useInView } from "@/lib/use-in-view";
-import { usePointer } from "@/lib/use-pointer";
-import { fitDistance } from "@/lib/fit-distance";
 import { useReducedMotion } from "@/lib/use-media";
 import { useSiteReady } from "@/lib/site-ready";
-import { fetchModel, Model, useModelLoading } from "./three/model";
+import { Scene } from "./scene";
 import { SectionLabel } from "./section-label";
-import { Studio } from "./three/studio";
-import { holdLoading, Warmup } from "./three/warmup";
 import { t } from "@/content/textes";
 
 /** Durée de la sortie d'un modèle avant l'entrée du suivant, en secondes. */
 const SWAP = 0.45;
-/** Vitesse de la rotation automatique, tant que le visiteur n'a pas touché au modèle. */
-const IDLE_SPIN = 0.18;
-
-/**
- * Orientation donnée par le visiteur à chaque modèle. Elle est conservée :
- * pas de retour à la position de départ, et on la retrouve en revenant sur le modèle.
- */
-type Pose = { yaw: number; pitch: number; touched: boolean };
-type Poses = Map<string, Pose>;
-
-const poseOf = (poses: Poses, slug: string) => {
-  let p = poses.get(slug);
-  if (!p) poses.set(slug, (p = { yaw: 0, pitch: 0, touched: false }));
-  return p;
-};
-
-function Exhibit({ model, leaving, still, poses }: { model: ModelInfo; leaving: boolean; still: boolean; poses: RefObject<Poses> }) {
-  const ref = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    const g = ref.current;
-    if (!g) return;
-    const pose = poseOf(poses.current, model.slug);
-    if (!still && !pose.touched) pose.yaw += delta * IDLE_SPIN;
-    const target = leaving ? 0.001 : 1;
-    easing.damp3(g.scale, [target, target, target], leaving ? 0.12 : 0.28, delta);
-    easing.damp(g.position, "y", leaving ? -0.6 : 0, 0.25, delta);
-    easing.damp(g.rotation, "x", pose.pitch, 0.18, delta);
-    easing.damp(g.rotation, "y", pose.yaw, 0.18, delta);
-  });
-
-  // Deux groupes : l'orientation de présentation (fixe) sous la rotation du visiteur,
-  // pour que « glisser vers la droite » tourne toujours le modèle autour de l'axe vertical.
-  return (
-    <group ref={ref} scale={0.001} position-y={-0.6}>
-      <group rotation={model.rotation ?? [0, 0, 0]}>
-        <Model url={model.file} studio={model.studio} finish={model.finish} />
-      </group>
-    </group>
-  );
-}
-
-function CameraRig({ still }: { still: boolean }) {
-  const pointer = usePointer();
-  useFrame((state, delta) => {
-    const p = still ? { x: 0, y: 0 } : pointer.current;
-    const z = fitDistance(state.size.width / state.size.height);
-    easing.damp3(state.camera.position, [p.x * 0.35, 0.35 + p.y * 0.2, z], 0.6, delta);
-    state.camera.lookAt(0, 0, 0);
-  });
-  return null;
-}
+const RoomScene = dynamic(() => import("./three/room-scene"), { ssr: false });
 
 type Props = {
   className?: string;
@@ -112,6 +60,7 @@ export function ProjectionRoom({ className, heading }: Props) {
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const visible = useInView(container);
   const still = useReducedMotion();
+  const webgl = useWebGL();
   const lit = useRoomIntro(container, still);
   const current = models[shown];
   const info = models[index];
@@ -170,6 +119,10 @@ export function ProjectionRoom({ className, heading }: Props) {
       free();
     };
   }, []);
+  // Pas de 3D : rien à attendre.
+  useEffect(() => {
+    if (webgl === "no") release.current?.();
+  }, [webgl]);
   const warmed = useCallback(() => release.current?.(), []);
 
   // Modèle choisi encore en route : petite barre de chargement, sans pourcentage (null quand il est prêt).
@@ -199,7 +152,7 @@ export function ProjectionRoom({ className, heading }: Props) {
     const pose = poseOf(poses.current, current.slug);
     pose.touched = true;
     pose.yaw += (e.clientX - d.x) * 0.009;
-    pose.pitch = THREE.MathUtils.clamp(pose.pitch + (e.clientY - d.y) * 0.006, -0.8, 0.8);
+    pose.pitch = Math.min(0.8, Math.max(-0.8, pose.pitch + (e.clientY - d.y) * 0.006));
     d.x = e.clientX;
     d.y = e.clientY;
   };
@@ -227,21 +180,16 @@ export function ProjectionRoom({ className, heading }: Props) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <Canvas
-          frameloop={visible ? "always" : "demand"}
-          dpr={[1, 1.75]}
-          shadows
-          camera={{ position: [0, 0.35, 7], fov: 30 }}
-          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }}
-          aria-label={`Modèle 3D : ${current.name}. Glisser pour le faire tourner.`}
+        <Scene
+          fallback={
+            <div className="grid h-full place-items-center pb-10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(`/repli/${info.slug}.webp`)} alt={`${info.name}. ${info.caption}`} draggable={false} className="max-h-[50%] w-[min(90vw,44rem)] object-contain" />
+            </div>
+          }
         >
-          <Studio keyColor={current.key} />
-          <Suspense fallback={null}>
-            <Exhibit key={current.slug} model={current} leaving={leaving} still={still} poses={poses} />
-            <Warmup active onDone={warmed} />
-          </Suspense>
-          <CameraRig still={still} />
-        </Canvas>
+          <RoomScene model={current} leaving={leaving} still={still} visible={visible} poses={poses} onWarm={warmed} />
+        </Scene>
       </div>
 
       {/* Titre de la salle */}
@@ -281,18 +229,22 @@ export function ProjectionRoom({ className, heading }: Props) {
               className="max-w-md"
             >
               <p className="label text-fg-3">
-                {String(index + 1).padStart(2, "0")} / {String(models.length).padStart(2, "0")} · {info.year}
+                <span className="strip">
+                  {String(index + 1).padStart(2, "0")} / {String(models.length).padStart(2, "0")} · {info.year}
+                </span>
               </p>
               <h3 className="riso mt-2 text-[clamp(1.75rem,3.5vw,3rem)] font-medium leading-[0.95] tracking-[-0.035em]">{info.name}</h3>
-              <p className="mt-2 text-sm text-fg-2 text-pretty md:text-base">{info.caption}</p>
+              <p className="mt-2 text-sm text-fg-2 text-pretty md:text-base">
+                <span className="strip">{info.caption}</span>
+              </p>
             </motion.div>
           </AnimatePresence>
-          <p className="label hidden shrink-0 text-fg-3 md:block">{t("salle.aide")}</p>
+          <p className="label strip hidden shrink-0 text-fg-3 md:block">{webgl === "no" ? "← →" : t("salle.aide")}</p>
         </div>
       </div>
 
       {/* Chargement du modèle choisi (les plus lourds, comme le chaudron, prennent quelques secondes) */}
-      {loading !== null && (
+      {loading !== null && webgl === "yes" && (
         <div
           key={info.slug}
           role="status"
@@ -309,9 +261,9 @@ export function ProjectionRoom({ className, heading }: Props) {
       <div aria-hidden className={cn("room-beam pointer-events-none absolute inset-0 -z-10 opacity-0", lit && "room-beam-on")} />
 
       {/* Sélecteur de modèles */}
-      <nav aria-label="Choisir un modèle" className="relative z-20 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:pb-8">
+      <nav aria-label={t("aria.salle.choisir")} className="relative z-20 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:pb-8">
         <div className="mx-auto flex max-w-content items-center gap-3 px-gutter">
-          <button type="button" onClick={() => select(index - 1)} className="room-arrow" aria-label="Modèle précédent">
+          <button type="button" onClick={() => select(index - 1)} className="room-arrow" aria-label={t("aria.salle.precedent")}>
             ←
           </button>
           <ul ref={list} className="no-scrollbar flex flex-1 gap-2 overflow-x-auto [mask-image:linear-gradient(90deg,transparent,#000_24px,#000_calc(100%-24px),transparent)] px-6">
@@ -331,7 +283,7 @@ export function ProjectionRoom({ className, heading }: Props) {
               </li>
             ))}
           </ul>
-          <button type="button" onClick={() => select(index + 1)} className="room-arrow" aria-label="Modèle suivant">
+          <button type="button" onClick={() => select(index + 1)} className="room-arrow" aria-label={t("aria.salle.suivant")}>
             →
           </button>
         </div>

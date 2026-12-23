@@ -2,6 +2,8 @@ import { t } from "./textes";
 
 // Informations générales du site. Les textes sont dans TEXTES.txt (section « Informations générales »).
 export const site = {
+  /** Adresse publique, sans barre à la fin (liens canoniques, plan du site, aperçus). */
+  url: "https://timothemontoya.github.io",
   name: t("site.nom"),
   role: t("site.metier"),
   city: t("site.ville"),

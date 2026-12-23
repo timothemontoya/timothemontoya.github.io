@@ -16,6 +16,9 @@
 #    - une balise laissée vide masque l'élément quand c'est possible (ex : statut)
 #
 #  Si une balise manque, le site refuse de se construire et te dit laquelle.
+#
+#  VERSION ANGLAISE : mêmes balises dans TEXTES.en.txt. Quand tu changes un texte ici,
+#  pense à changer aussi sa traduction là-bas.
 # ═══════════════════════════════════════════════════════════════════════════
 
 
@@ -70,6 +73,117 @@ On en parle
 # Écran de chargement (première ouverture du site)
 [chargement]
 Chargement
+
+
+# ─── Google et partage de liens ─────────────────────────────────────────────
+# Le titre et la description que Google affiche (vise 60 et 155 caractères au maximum).
+
+[seo.titre]
+Timothé Montoya · 3D Blender et développement
+
+[seo.description]
+Portfolio de Timothé Montoya, élève ingénieur à l'ENSEEIHT : court film et modèles 3D sous Blender, jeux et logiciels en Python, Java et TypeScript.
+
+[seo.image.alt]
+Accueil du portfolio de Timothé Montoya, avec un TIE Fighter en chrome sur un fond taché de violet
+
+
+# ─── Libellés pour les lecteurs d'écran et petits boutons ───────────────────
+# Les mots entre accolades, comme {nom}, sont remplacés automatiquement.
+
+[aria.contenu]
+Aller au contenu
+
+[aria.navigation]
+Navigation principale
+
+[aria.accueil]
+Accueil, {nom}
+
+[aria.presentation]
+Présentation
+
+[aria.sections]
+Sections de la page
+
+[aria.technologies]
+Technologies
+
+[aria.salle.modele]
+Modèle 3D : {nom}. Glisser pour le faire tourner.
+
+[aria.salle.choisir]
+Choisir un modèle
+
+[aria.salle.precedent]
+Modèle précédent
+
+[aria.salle.suivant]
+Modèle suivant
+
+[aria.rendu.voir]
+Voir « {titre} » en grand
+
+[aria.rendu.precedent]
+Rendu précédent
+
+[aria.rendu.suivant]
+Rendu suivant
+
+[aria.image.precedente]
+Image précédente
+
+[aria.image.suivante]
+Image suivante
+
+# Lien qui mène à l'autre langue
+[langue.autre]
+English version
+
+[visionneuse.fermer]
+Fermer
+
+[visionneuse.touche]
+Échap
+
+[mois]
+janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.
+
+[recul.recul]
+Recul
+
+[recul.souris]
+Souris
+
+[jeu.nouvelle]
+Nouvelle partie
+
+[jeu.perdu]
+Perdu
+
+[jeu.rejouer]
+Rejouer
+
+[jeu.plateau]
+Plateau du 2048. Utilise les flèches ou ZQSD. Plus grande tuile : {n}.
+
+[erreur.titre]
+Un souci d'affichage
+
+[erreur.texte]
+La page n'a pas pu s'afficher. Recharge-la, ou écris-moi si ça continue.
+
+[erreur.recharger]
+Recharger
+
+[introuvable.titre]
+Page introuvable
+
+[introuvable.texte]
+Cette page n'existe pas, ou plus.
+
+[introuvable.retour]
+Retour à l'accueil
 
 
 # ─── Accueil : grand titre et phrases qui défilent ──────────────────────────
@@ -131,13 +245,13 @@ Maison à colombages pensée comme un asset de jeu : toit courbé, charpente scu
 Robot
 
 [modele.robot.legende]
-Personnage robot articulé incomplet.
+Personnage robot articulé, pièce par pièce.
 
 [modele.chaudron.nom]
 Chaudron
 
 [modele.chaudron.legende]
-Chaudron de sorcière stylisé, louche et bocaux sur des dalles taillées, inspiré d'un tutoriel YouTube.
+Chaudron de sorcière stylisé, louche et bocaux sur des dalles taillées, d'après un tutoriel.
 
 [modele.pigeon.nom]
 Pigeon urbain
@@ -185,7 +299,7 @@ Bague sertie d'une gemme taillée, étude de shading cartoon.
 # ─── Galerie des rendus ─────────────────────────────────────────────────────
 
 [rendus.etiquette]
-Library Blender
+Galerie Blender
 
 [rendus.titre]
 Rendus 
@@ -207,11 +321,32 @@ Glisse · touche une image pour l'ouvrir
 
 # ─── Rendus (titre + petite note) ───────────────────────────────────────────
 
+[rendu.unit218.titre]
+UNIT - 218
+
+[rendu.unit218.note]
+Court film, armée d'androïdes, 29 secondes
+
+[rendu.unit218.alt]
+Une androïde en métal aux yeux allumés, devant une armée d'androïdes identiques
+
+[rendu.evaslayer.titre]
+Eva Slayer
+
+[rendu.evaslayer.note]
+Personnage low poly, façon PS2, inspiré d'Evangelion
+
+[rendu.evaslayer.alt]
+Une combattante low poly en combinaison blanche tient la tête tranchée d'un robot, câbles à nu, devant une ville rouge floue
+
 [rendu.nebuleuse.titre]
 Nébuleuse
 
 [rendu.nebuleuse.note]
 Casque NASA créé sur mesure, HUD animé, volumétrie
+
+[rendu.nebuleuse.alt]
+Casque de cosmonaute de profil, visière où se reflète une nébuleuse
 
 [rendu.seuil.titre]
 Le seuil
@@ -219,11 +354,17 @@ Le seuil
 [rendu.seuil.note]
 Architecture, brouillard, post-production
 
+[rendu.seuil.alt]
+Silhouette devant une immense porte entrouverte d'où jaillit une lumière dorée
+
 [rendu.chambre.titre]
 Chambre 2009
 
 [rendu.chambre.note]
 Intérieur, mise en scène d'objets importés
+
+[rendu.chambre.alt]
+Chambre d'adolescent la nuit, télé cathodique allumée et affiches de films au mur
 
 [rendu.chaudron.titre]
 Chaudron
@@ -231,11 +372,17 @@ Chaudron
 [rendu.chaudron.note]
 Stylisé, lumières colorées
 
+[rendu.chaudron.alt]
+Chaudron stylisé et louche sur des dalles, lumières bleues et roses
+
 [rendu.egouts.titre]
 Égouts
 
 [rendu.egouts.note]
 Grille, lave, ambiance mystérieuse
+
+[rendu.egouts.alt]
+Grille d'égout circulaire dans un mur de briques, lueur rouge derrière
 
 [rendu.liminal.titre]
 Espaces liminaux
@@ -243,11 +390,17 @@ Espaces liminaux
 [rendu.liminal.note]
 Couloir animé, panneau en plein champ
 
+[rendu.liminal.alt]
+Couloir vide au tapis usé et panneau routier planté dans un champ vert
+
 [rendu.ecran.titre]
 Écran
 
 [rendu.ecran.note]
 Objet 3D intégré dans une salle filmée
+
+[rendu.ecran.alt]
+Écran d'ordinateur en 3D posé dans une salle filmée
 
 [rendu.particules.titre]
 Particules
@@ -255,11 +408,17 @@ Particules
 [rendu.particules.note]
 Simulation, bulles lumineuses
 
+[rendu.particules.alt]
+Bulles turquoise lumineuses qui montent dans le noir
+
 [rendu.gameboy.titre]
 Game Boy
 
 [rendu.gameboy.note]
 Objet produit, studio pastel
+
+[rendu.gameboy.alt]
+Game Boy grise dans un studio pastel
 
 [rendu.sanctuaire.titre]
 Sanctuaire
@@ -267,11 +426,17 @@ Sanctuaire
 [rendu.sanctuaire.note]
 Asset de jeu texturé
 
+[rendu.sanctuaire.alt]
+Maison à colombages au toit rouge courbé, dans l'herbe
+
 [rendu.comptoir.titre]
 Comptoir, 2 h
 
 [rendu.comptoir.note]
 Nature morte, lumière chaude
+
+[rendu.comptoir.alt]
+Canettes et paquets de cigarettes sur un comptoir, lumière rose
 
 [rendu.prise.titre]
 Prise
@@ -279,17 +444,26 @@ Prise
 [rendu.prise.note]
 Design produit, néons
 
+[rendu.prise.alt]
+Prise électrique et sa rallonge dans un coin de pièce éclairé au néon
+
 [rendu.pigeon.titre]
 Pigeon, turntable
 
 [rendu.pigeon.note]
 Modélisation organique
 
+[rendu.pigeon.alt]
+Pigeon de ville qui tourne sur fond noir
+
 [rendu.popcorn.titre]
 Pop-corn
 
 [rendu.popcorn.note]
 Accessoire cartoon
+
+[rendu.popcorn.alt]
+Seau de pop-corn cartoon rayé rouge et jaune
 
 
 # ─── Frise « Évolution » ────────────────────────────────────────────────────
@@ -327,6 +501,101 @@ Voir le projet
 Rôle
 
 
+# ─── Projet : UNIT - 218 ────────────────────────────────────────────────────
+
+[projet.unit-218.titre]
+UNIT - 218
+
+[projet.unit-218.sous-titre]
+Court film 3D réalisé sous Blender
+
+[projet.unit-218.statut]
+
+[projet.unit-218.seo]
+UNIT - 218, court film 3D de Timothé Montoya : une armée d'androïdes s'éveille dans le noir. Le film et ses coulisses sous Blender.
+
+[projet.unit-218.alt]
+L'androïde du film, yeux allumés, au milieu de l'armée
+
+[projet.unit-218.resume]
+Des points de lumière s'allument dans le noir. On ne comprend pas tout de suite que
+ce sont des yeux. Un film de 29 secondes, de la sculpture de l'androïde jusqu'au
+générique.
+
+[projet.unit-218.role]
+Idée, sculpture, peinture, mise en scène, montage
+
+[projet.unit-218.technologies]
+Blender 5.3, Cycles, Geometry Nodes, Python, Google Colab
+
+[projet.unit-218.chiffre1]
+29 s
+
+[projet.unit-218.chiffre1.texte]
+de film, générique compris
+
+[projet.unit-218.chiffre2]
+456
+
+[projet.unit-218.chiffre2.texte]
+images calculées avec Cycles
+
+[projet.unit-218.chiffre3]
+1
+
+[projet.unit-218.chiffre3.texte]
+seule androïde sculptée, copiée pour toute l'armée
+
+[projet.unit-218.partie1.titre]
+Sculptée, puis peinte
+
+[projet.unit-218.partie1.texte]
+Je suis parti d'un corps de base de Blender que j'ai resculpté pour en faire une
+androïde. Les plaques et les rainures sont peintes à la main dans un masque : la
+matière s'en sert pour creuser le métal, sans rien ajouter au modèle.
+
+[projet.unit-218.partie1.alt]
+Blender : à gauche le masque noir et blanc des plaques, à droite l'androïde en métal
+
+[projet.unit-218.partie2.titre]
+Une pour toutes
+
+[projet.unit-218.partie2.texte]
+Un réseau de Geometry Nodes copie la même androïde sur toute la grille. Plus une
+copie est loin de la caméra, plus son modèle est léger : la scène reste assez petite
+pour tenir en mémoire.
+
+[projet.unit-218.partie2.alt]
+Blender : des milliers d'androïdes grises alignées, vues depuis la caméra du film
+
+[projet.unit-218.partie3.titre]
+Un regard qui ne lâche pas
+
+[projet.unit-218.partie3.texte]
+Deux yeux s'allument, puis les projecteurs. La caméra recule de plus en plus vite et
+découvre l'armée, pendant que l'androïde la suit des yeux.
+
+[projet.unit-218.partie3.alt]
+Image du film : l'androïde en buste, les yeux levés vers la caméra
+
+[projet.unit-218.partie4.titre]
+Rendu, son, générique
+
+[projet.unit-218.partie4.texte]
+Les images ont été calculées sur les cartes graphiques de Google Colab. Le son est
+synthétisé en Python et calé à l'image près sur les allumages. J'ai monté le générique
+dans Blender. Les scripts et le son ont été faits avec l'aide de Claude.
+
+[projet.unit-218.partie4.alt]
+Titre du film : UNIT - 218 en lettres blanches sur fond noir
+
+[film.youtube]
+Voir sur YouTube
+
+[film.lecture]
+Film UNIT - 218, avec le son
+
+
 # ─── Projet : Aimpex ────────────────────────────────────────────────────────
 
 [projet.aimpex.titre]
@@ -338,12 +607,30 @@ Entraîneur de visée pour Apex Legends
 [projet.aimpex.statut]
 En cours
 
+[projet.aimpex.seo]
+Aimpex, entraîneur de visée pour Apex Legends codé en Python : recul, sensibilité et mouvement, avec les réglages du jeu.
+
+[projet.aimpex.alt]
+Recul de la R-301 balle par balle, et le trajet de la souris qui le compense
+
+[projet.aimpex.partie1.alt]
+Menu d'Aimpex et réglages repris de la config d'Apex
+
+[projet.aimpex.partie2.alt]
+Résultat du calibrage : sensibilité estimée et courbe de performance
+
+[projet.aimpex.partie3.alt]
+Bilan d'une partie de contrôle du recul, avec la dispersion des balles
+
+[projet.aimpex.partie4.alt]
+Exercice de wall bounce avec le compteur de vitesse
+
 [projet.aimpex.resume]
 Je suis fan d'Apex Legends, et c'est ce qui m'a donné envie de créer l'outil
 d'entraînement qui me manquait. Aimpex lit ta sensibilité, ton champ de vision et
 tes touches dans la config du jeu, puis t'entraîne à la visée, au contrôle du recul
 et aux techniques de mouvement, avec les mêmes réglages qu'en partie. Codé en
-Python, avec l'aide de Claude (Fable 5.2).
+Python, avec l'aide de Claude.
 
 [projet.aimpex.role]
 Conception, développement, design de l'interface
@@ -427,6 +714,21 @@ Maintenance prédictive par l'IA
 
 [projet.maintenance-predictive.statut]
 
+[projet.maintenance-predictive.seo]
+Détecter une panne de turbine avant qu'elle arrive : capteur de vibrations et Isolation Forest, un projet de maintenance prédictive.
+
+[projet.maintenance-predictive.alt]
+Nuage de mesures en 3D : vibrations normales et anomalies détectées
+
+[projet.maintenance-predictive.partie1.alt]
+Turbine d'extraction de gaz utilisée pour les mesures
+
+[projet.maintenance-predictive.partie2.alt]
+Courbes de vibration sur trois axes avec les phases de défaillance
+
+[projet.maintenance-predictive.partie3.alt]
+Nuage de points 3D, mesures normales et anomalies
+
 [projet.maintenance-predictive.resume]
 Détecter une panne avant qu'elle arrive. Un capteur de vibrations sur une vraie
 turbine d'extraction de gaz, des défaillances provoquées volontairement, et un
@@ -492,6 +794,24 @@ BULLIES
 RPG en Java, projet long à l'N7
 
 [projet.bullies.statut]
+
+[projet.bullies.seo]
+BULLIES, jeu de rôle en pixel art développé à cinq en Java, sur un moteur écrit de zéro. Carte, rendu et quêtes.
+
+[projet.bullies.alt]
+BULLIES : la cour de l'école, un mur devenu transparent, la minimap
+
+[projet.bullies.partie1.alt]
+Le hall de l'école et les portes des classes
+
+[projet.bullies.partie2.alt]
+Mode debug : collisions en rouge, hitbox du joueur en jaune, mur transparent
+
+[projet.bullies.partie3.alt]
+Une salle de classe, la minimap en haut à droite
+
+[projet.bullies.partie4.alt]
+Planche de sprites des personnages du jeu
 
 [projet.bullies.resume]
 Un jeu de rôle en pixel art dans une école primaire, développé à cinq sur un
@@ -568,6 +888,15 @@ d'Alex, ou la quête de la fleur qui fait intervenir Émilie, Madeleine et Sarah
 Premier jeu, Trophées NSI
 
 [projet.2048.statut]
+
+[projet.2048.seo]
+Le jeu 2048 recodé de zéro en Python au lycée, puis en TypeScript. À jouer directement dans la page.
+
+[projet.2048.alt]
+Logo du projet 2048
+
+[projet.2048.partie1.alt]
+Le 2048 en Python dans un terminal
 
 [projet.2048.resume]
 Le jeu 2048 recodé de zéro en Python, au lycée, sans regarder le programme
@@ -752,3 +1081,51 @@ Conçu à Toulouse, entre Blender et VS Code, avec l'aide de Claude
 
 [contact.droits]
 Tous droits réservés
+
+[contact.mentions]
+Mentions et droits
+
+
+# ─── Page « Mentions et droits » ────────────────────────────────────────────
+
+[mentions.titre]
+Mentions et droits
+
+[mentions.description]
+Éditeur, hébergeur, droits d'auteur et données personnelles du portfolio de Timothé Montoya.
+
+[mentions.partie1.titre]
+Éditeur et hébergeur
+
+[mentions.partie1.texte]
+Ce site personnel est édité par Timothé Montoya, joignable à l'adresse indiquée dans la
+rubrique Contact, en bas de cette page. Il est hébergé par GitHub, Inc., 88 Colin P. Kelly
+Jr. Street, San Francisco, CA 94107, États-Unis.
+
+[mentions.partie2.titre]
+Mon travail m'appartient
+
+[mentions.partie2.texte]
+Les modèles 3D, rendus, films, images, textes et le code de ce site sont © Timothé
+Montoya, tous droits réservés. Les voir en ligne ne donne pas le droit de les copier,
+les modifier, les redistribuer, les vendre ou les utiliser pour entraîner une IA. Pour
+un usage particulier, écris-moi.
+
+[mentions.partie3.titre]
+Ce qui appartient à d'autres
+
+[mentions.partie3.texte]
+Certains modèles et rendus sont des hommages sans but commercial : le TIE Fighter
+(Star Wars, Lucasfilm), la Game Boy (Nintendo), et les noms, logos ou affiches visibles
+dans quelques scènes restent à leurs propriétaires. Eva Slayer s'inspire d'Evangelion et
+des personnages de l'époque PS2. Certaines scènes utilisent des objets ou des décors importés.
+
+Les polices Geist, Geist Mono et Doto sont sous licence SIL Open Font. Les mesures de
+recul d'Aimpex viennent du projet apex-recoil (licence Apache 2.0).
+
+[mentions.partie4.titre]
+Tes données
+
+[mentions.partie4.texte]
+Ce site ne dépose pas de cookie, ne mesure pas l'audience et n'a pas de formulaire.
+L'hébergeur peut garder des traces techniques, comme l'adresse IP, pour sa sécurité.

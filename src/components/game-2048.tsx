@@ -79,7 +79,8 @@ const tone: Record<number, string> = {
 
 const keys: Record<string, Dir> = {
   ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down",
-  q: "left", d: "right", z: "up", s: "down",
+  // ZQSD (clavier français) et WASD (clavier anglais).
+  q: "left", a: "left", d: "right", z: "up", w: "up", s: "down",
 };
 
 export function Game2048() {
@@ -133,14 +134,14 @@ export function Game2048() {
           Score <span className="ml-2 text-fg">{score}</span>
         </div>
         <button type="button" onClick={reset} className="label rounded-md border border-line px-3 py-2 text-fg-2 transition-colors hover:border-fg-3 hover:text-fg">
-          Nouvelle partie
+          {t("jeu.nouvelle")}
         </button>
       </div>
       <div
         ref={board}
         tabIndex={0}
         role="application"
-        aria-label={`Plateau du 2048. Utilise les flèches ou ZQSD. Plus grande tuile : ${best}.`}
+        aria-label={t("jeu.plateau", { n: best })}
         onKeyDown={onKey}
         onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
         onTouchEnd={onTouchEnd}
@@ -172,9 +173,9 @@ export function Game2048() {
         {over && (
           <div className="absolute inset-0 grid place-items-center rounded-[14px] bg-ink-0/80 backdrop-blur-sm">
             <div className="text-center">
-              <p className="text-2xl font-medium tracking-[-0.03em]">{best >= 2048 ? "2048 !" : "Perdu"}</p>
+              <p className="text-2xl font-medium tracking-[-0.03em]">{best >= 2048 ? "2048 !" : t("jeu.perdu")}</p>
               <button type="button" onClick={reset} className="mt-4 rounded-md bg-fg px-4 py-2 text-sm text-ink-0">
-                Rejouer
+                {t("jeu.rejouer")}
               </button>
             </div>
           </div>

@@ -1,0 +1,959 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  TEXTES DU SITE, VERSION ANGLAISE (https://…/en/)
+#
+#  Mêmes balises et mêmes règles que TEXTES.txt. Quand tu ajoutes une balise
+#  là-bas, ajoute-la ici aussi : sinon le site refuse de se construire et te
+#  dit laquelle manque.  Pour voir cette version en local : npm run dev:en
+# ═══════════════════════════════════════════════════════════════════════════
+
+[site.nom]
+Timothé Montoya
+
+[site.metier]
+Computer science student at ENSEEIHT
+
+[site.ville]
+Toulouse
+
+[site.presentation]
+I'm studying computer science at ENSEEIHT, a French engineering school. What I enjoy most is building things: 3D models, software, websites and web apps. I'm also curious about the whole tech world, from AI to networks and cybersecurity.
+
+[menu.salle]
+3D room
+
+[menu.rendus]
+Renders
+
+[menu.projets]
+Projects
+
+[menu.contact]
+Contact
+
+[menu.accueil]
+Home
+
+[menu.apropos]
+About
+
+[menu.ouvrir]
+Menu
+
+[menu.fermer]
+Close
+
+[menu.parler]
+Let's talk
+
+[chargement]
+Loading
+
+[seo.titre]
+Timothé Montoya · Blender 3D and development
+
+[seo.description]
+Portfolio of Timothé Montoya, engineering student in France: a short 3D film, Blender models, games and software in Python, Java and TypeScript.
+
+[seo.image.alt]
+Home page of Timothé Montoya's portfolio, with a chrome TIE Fighter on a background stained with purple
+
+[aria.contenu]
+Skip to content
+
+[aria.navigation]
+Main navigation
+
+[aria.accueil]
+Home, {nom}
+
+[aria.presentation]
+Introduction
+
+[aria.sections]
+Page sections
+
+[aria.technologies]
+Technologies
+
+[aria.salle.modele]
+3D model: {nom}. Drag to rotate it.
+
+[aria.salle.choisir]
+Choose a model
+
+[aria.salle.precedent]
+Previous model
+
+[aria.salle.suivant]
+Next model
+
+[aria.rendu.voir]
+View “{titre}” full size
+
+[aria.rendu.precedent]
+Previous render
+
+[aria.rendu.suivant]
+Next render
+
+[aria.image.precedente]
+Previous image
+
+[aria.image.suivante]
+Next image
+
+[langue.autre]
+Version française
+
+[visionneuse.fermer]
+Close
+
+[visionneuse.touche]
+Esc
+
+[mois]
+Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec
+
+[recul.recul]
+Recoil
+
+[recul.souris]
+Mouse
+
+[jeu.nouvelle]
+New game
+
+[jeu.perdu]
+Game over
+
+[jeu.rejouer]
+Play again
+
+[jeu.plateau]
+2048 board. Use the arrow keys or WASD. Highest tile: {n}.
+
+[erreur.titre]
+Something went wrong
+
+[erreur.texte]
+This page could not be displayed. Try reloading it, or write to me if it keeps happening.
+
+[erreur.recharger]
+Reload
+
+[introuvable.titre]
+Page not found
+
+[introuvable.texte]
+This page does not exist, or not any more.
+
+[introuvable.retour]
+Back to home
+
+[accueil.phrase1.etiquette]
+01 — Code
+
+[accueil.phrase1]
+I like starting projects of all sizes, from a small website to an aim trainer.
+
+[accueil.phrase2.etiquette]
+02 — 3D
+
+[accueil.phrase2]
+But I also love creating 3D scenes and objects.
+
+[accueil.defiler]
+Scroll ↓
+
+[accueil.hud.modele]
+Model
+
+[accueil.hud.direct]
+Real time
+
+[salle.etiquette]
+Real time
+
+[salle.titre]
+Projection room
+
+[salle.texte]
+Some of my Blender models, loaded right in your browser. Pick one, grab it and spin it around.
+
+[salle.aide]
+Drag to rotate · ← →
+
+[modele.tie.nom]
+TIE Fighter
+
+[modele.tie.legende]
+Imperial fighter made with hard-surface modelling: mirror, bevels and a wireframe grid.
+
+[modele.maison.nom]
+Sanctuary
+
+[modele.maison.legende]
+Half-timbered house designed as a game asset, with a curved roof and a sculpted frame.
+
+[modele.robot.nom]
+Robot
+
+[modele.robot.legende]
+Robot character with joints, built piece by piece.
+
+[modele.chaudron.nom]
+Cauldron
+
+[modele.chaudron.legende]
+Stylised witch's cauldron with a ladle and jars on carved slabs, based on a tutorial.
+
+[modele.pigeon.nom]
+City pigeon
+
+[modele.pigeon.legende]
+Organic model of a city pigeon, made to be seen from the front.
+
+[modele.guitare.nom]
+Guitar
+
+[modele.guitare.legende]
+Electric guitar: curved body, frets made with an array, strings that follow a curve.
+
+[modele.gameboy.nom]
+Game Boy
+
+[modele.gameboy.legende]
+Handheld console, a product modelling exercise: buttons, D-pad and screen.
+
+[modele.terre.nom]
+Low poly planet
+
+[modele.terre.legende]
+A small low poly planet with faceted continents, pine trees, rocks and clouds.
+
+[modele.chateau.nom]
+Sandcastle
+
+[modele.chateau.legende]
+Small polygonal scene with towers, battlements and a bucket.
+
+[modele.epee.nom]
+Sword
+
+[modele.epee.legende]
+Blade, guard and a handle braided along a curve.
+
+[modele.gemme.nom]
+Ring
+
+[modele.gemme.legende]
+Ring set with a cut gem, a study in cartoon shading.
+
+[rendus.etiquette]
+Blender gallery
+
+[rendus.titre]
+Renders
+
+[rendus.texte]
+Light, fog, framing. Each render looks for its own mood, epic or a bit odd. Here are some of my creations: spin the spiral and click to step into an image.
+
+[rendus.vues]
+views
+
+[rendus.aide]
+Drag · click to enter
+
+[rendus.aide.mobile]
+Swipe · tap an image to open it
+
+[rendu.unit218.titre]
+UNIT - 218
+
+[rendu.unit218.note]
+Short film, an army of androids, 29 seconds
+
+[rendu.unit218.alt]
+A metal android with glowing eyes, in front of an army of identical androids
+
+[rendu.evaslayer.titre]
+Eva Slayer
+
+[rendu.evaslayer.note]
+Low poly character, PS2 style, inspired by Evangelion
+
+[rendu.evaslayer.alt]
+A low poly fighter in a white suit holds the severed head of a robot, cables hanging out, in front of a blurred red city
+
+[rendu.nebuleuse.titre]
+Nebula
+
+[rendu.nebuleuse.note]
+Custom NASA helmet, animated HUD, volumetrics
+
+[rendu.nebuleuse.alt]
+Side view of an astronaut helmet with a nebula reflected in the visor
+
+[rendu.seuil.titre]
+The threshold
+
+[rendu.seuil.note]
+Architecture, fog, post-production
+
+[rendu.seuil.alt]
+A figure in front of a huge half-open door, with golden light pouring out
+
+[rendu.chambre.titre]
+Bedroom, 2009
+
+[rendu.chambre.note]
+Interior, staging of imported objects
+
+[rendu.chambre.alt]
+Teenager's bedroom at night, with a CRT television on and film posters on the wall
+
+[rendu.chaudron.titre]
+Cauldron
+
+[rendu.chaudron.note]
+Stylised, coloured lights
+
+[rendu.chaudron.alt]
+Stylised cauldron and ladle on stone slabs, in blue and pink light
+
+[rendu.egouts.titre]
+Sewers
+
+[rendu.egouts.note]
+Grate, lava, mysterious mood
+
+[rendu.egouts.alt]
+Round sewer grate in a brick wall, with a red glow behind it
+
+[rendu.liminal.titre]
+Liminal spaces
+
+[rendu.liminal.note]
+Animated corridor, road sign in a field
+
+[rendu.liminal.alt]
+Empty corridor with a worn carpet, and a road sign standing in a green field
+
+[rendu.ecran.titre]
+Screen
+
+[rendu.ecran.note]
+3D object added to a filmed room
+
+[rendu.ecran.alt]
+3D computer screen placed in real footage of a room
+
+[rendu.particules.titre]
+Particles
+
+[rendu.particules.note]
+Simulation, glowing bubbles
+
+[rendu.particules.alt]
+Glowing turquoise bubbles rising in the dark
+
+[rendu.gameboy.titre]
+Game Boy
+
+[rendu.gameboy.note]
+Product shot, pastel studio
+
+[rendu.gameboy.alt]
+Grey Game Boy in a pastel studio
+
+[rendu.sanctuaire.titre]
+Sanctuary
+
+[rendu.sanctuaire.note]
+Textured game asset
+
+[rendu.sanctuaire.alt]
+Half-timbered house with a curved red roof, standing in the grass
+
+[rendu.comptoir.titre]
+Bar counter, 2 a.m.
+
+[rendu.comptoir.note]
+Still life, warm light
+
+[rendu.comptoir.alt]
+Cans and cigarette packs on a bar counter, in pink light
+
+[rendu.prise.titre]
+Socket
+
+[rendu.prise.note]
+Product design, neon lights
+
+[rendu.prise.alt]
+Electric socket and its cable in the corner of a room lit by neon lights
+
+[rendu.pigeon.titre]
+Pigeon, turntable
+
+[rendu.pigeon.note]
+Organic modelling
+
+[rendu.pigeon.alt]
+City pigeon rotating on a black background
+
+[rendu.popcorn.titre]
+Popcorn
+
+[rendu.popcorn.note]
+Cartoon prop
+
+[rendu.popcorn.alt]
+Cartoon popcorn bucket with red and yellow stripes
+
+[evolution.titre]
+Progress
+
+[evolution.texte]
+From my first object on a grey background to stylised scenes with lighting and post-processing: my renders, more or less in the order I made them.
+
+[evolution.avant]
+before
+
+[projets.etiquette]
+Code & research
+
+[projets.titre]
+Projects
+
+[projets.compteur]
+projects
+
+[projets.aide]
+Hover over a title · click to open
+
+[projets.voir]
+View project
+
+[projets.role]
+Role
+
+[projet.unit-218.titre]
+UNIT - 218
+
+[projet.unit-218.sous-titre]
+Short 3D film made in Blender
+
+[projet.unit-218.statut]
+
+[projet.unit-218.seo]
+UNIT - 218, a short 3D film by Timothé Montoya: an army of androids wakes up in the dark. Watch it and see how it was made in Blender.
+
+[projet.unit-218.alt]
+The android from the film, eyes glowing, in the middle of the army
+
+[projet.unit-218.resume]
+Points of light turn on in the dark. It takes a moment to understand that they are eyes. A 29-second film that I made from the sculpt of the android to the end credits.
+
+[projet.unit-218.role]
+Concept, sculpting, painting, directing, editing
+
+[projet.unit-218.technologies]
+Blender 5.3, Cycles, Geometry Nodes, Python, Google Colab
+
+[projet.unit-218.chiffre1]
+29 s
+
+[projet.unit-218.chiffre1.texte]
+of film, including the credits
+
+[projet.unit-218.chiffre2]
+456
+
+[projet.unit-218.chiffre2.texte]
+frames rendered with Cycles
+
+[projet.unit-218.chiffre3]
+1
+
+[projet.unit-218.chiffre3.texte]
+single android sculpted, then copied to build the whole army
+
+[projet.unit-218.partie1.titre]
+Sculpted, then painted
+
+[projet.unit-218.partie1.texte]
+I started from one of Blender's base bodies and resculpted it into an android. The panels and grooves are painted by hand in a mask. The material uses this mask to carve the metal, without adding anything to the model.
+
+[projet.unit-218.partie1.alt]
+Blender: the black and white panel mask on the left, the metal android on the right
+
+[projet.unit-218.partie2.titre]
+One for all
+
+[projet.unit-218.partie2.texte]
+A Geometry Nodes setup copies the same android across the whole grid. The further a copy is from the camera, the lighter its model gets, so the scene stays small enough to fit in memory.
+
+[projet.unit-218.partie2.alt]
+Blender: thousands of grey androids in rows, seen from the film camera
+
+[projet.unit-218.partie3.titre]
+Eyes that never let go
+
+[projet.unit-218.partie3.texte]
+Two eyes light up, then the big lights. The camera moves back faster and faster and reveals the army, while the android keeps looking at it.
+
+[projet.unit-218.partie3.alt]
+Frame from the film: the android from the chest up, looking up at the camera
+
+[projet.unit-218.partie4.titre]
+Rendering, sound, credits
+
+[projet.unit-218.partie4.texte]
+The frames were rendered on Google Colab's graphics cards. The sound is synthesised in Python and matched to the lights, frame by frame. I edited the credits in Blender. The scripts and the sound were made with help from Claude.
+
+[projet.unit-218.partie4.alt]
+Title of the film: UNIT - 218 in white letters on black
+
+[film.youtube]
+Watch on YouTube
+
+[film.lecture]
+UNIT - 218, the film, with sound
+
+[projet.aimpex.titre]
+Aimpex
+
+[projet.aimpex.sous-titre]
+Aim trainer for Apex Legends
+
+[projet.aimpex.statut]
+In progress
+
+[projet.aimpex.seo]
+Aimpex, an aim trainer for Apex Legends written in Python: recoil, sensitivity and movement, with the same settings as the game.
+
+[projet.aimpex.alt]
+R-301 recoil bullet by bullet, and the mouse movement that compensates for it
+
+[projet.aimpex.partie1.alt]
+Aimpex menu, with settings taken from the Apex config file
+
+[projet.aimpex.partie2.alt]
+Calibration result: estimated sensitivity and performance curve
+
+[projet.aimpex.partie3.alt]
+Results of a recoil control session, showing where the bullets landed
+
+[projet.aimpex.partie4.alt]
+Wall bounce exercise with the speed counter
+
+[projet.aimpex.resume]
+I'm a big Apex Legends fan, and that's why I wanted to build the training tool I was missing. Aimpex reads your sensitivity, field of view and key bindings from the game's config, then trains your aim, recoil control and movement techniques with the same settings you play with. Written in Python, with help from Claude.
+
+[projet.aimpex.role]
+Concept, development, interface design
+
+[projet.aimpex.technologies]
+Python, pygame, OpenGL (moderngl), PyInstaller, Inno Setup
+
+[projet.aimpex.chiffre1]
+13
+
+[projet.aimpex.chiffre1.texte]
+automatic weapons, with recoil measured in the game
+
+[projet.aimpex.chiffre2]
+10
+
+[projet.aimpex.chiffre2.texte]
+timed movement techniques
+
+[projet.aimpex.chiffre3]
+5
+
+[projet.aimpex.chiffre3.texte]
+sensitivities compared in a blind test to find the right one
+
+[projet.aimpex.partie1.titre]
+The same settings as in the game
+
+[projet.aimpex.partie1.texte]
+Aimpex reads the Apex config file: sensitivity, field of view, aim multipliers and key bindings. Rotation follows the engine's formula, 0.022° per mouse count multiplied by the sensitivity, using raw input. What your hand learns here also works in a real match.
+
+[projet.aimpex.partie2.titre]
+A blind test to find your sensitivity
+
+[projet.aimpex.partie2.texte]
+Three tests (flick, tracking, target switching) played with five sensitivities around yours, in random order and without knowing which one is active. A curve fitted to the scores gives the estimated best value, a likely range and a confidence level. One button then writes it to the game's config.
+
+[projet.aimpex.partie3.titre]
+Learn a recoil pattern, bullet by bullet
+
+[projet.aimpex.partie3.texte]
+The recoil patterns come from in-game measurements made by the open source project apex-recoil. The learning mode fires in slow motion, with an arrow showing where to move the mouse, then speeds up as you succeed. After each session, a graph shows where the bullets went.
+
+[projet.aimpex.partie4.titre]
+Movement, down to the frame
+
+[projet.aimpex.partie4.texte]
+Slide jump, tap strafe, wall bounce, superglide: ten timed exercises, with physics based on figures measured by the community. After each attempt, the app tells you if it worked and, if not, why: you jumped too early, or crouched two frames too late.
+
+[projet.aimpex.telechargement.titre]
+Download Aimpex
+
+[projet.aimpex.telechargement.texte]
+Aimpex is still in development. The Windows installer will be available here as soon as the first full version is ready. This is a free personal project, not affiliated with Electronic Arts or Respawn.
+
+[projet.maintenance-predictive.titre]
+Weak signal
+
+[projet.maintenance-predictive.sous-titre]
+Predictive maintenance with AI
+
+[projet.maintenance-predictive.statut]
+
+[projet.maintenance-predictive.seo]
+Detecting a turbine failure before it happens, with a vibration sensor and an Isolation Forest: a predictive maintenance project.
+
+[projet.maintenance-predictive.alt]
+3D cloud of measurements: normal vibrations and detected anomalies
+
+[projet.maintenance-predictive.partie1.alt]
+Gas extraction turbine used for the measurements
+
+[projet.maintenance-predictive.partie2.alt]
+Vibration curves on three axes, with the failure phases
+
+[projet.maintenance-predictive.partie3.alt]
+3D point cloud, normal measurements and anomalies
+
+[projet.maintenance-predictive.resume]
+Detecting a failure before it happens. A vibration sensor on a real gas extraction turbine, failures caused on purpose, and an Isolation Forest algorithm that learns to spot what is not normal.
+
+[projet.maintenance-predictive.role]
+Experiments, data analysis, model
+
+[projet.maintenance-predictive.technologies]
+Python, scikit-learn, Isolation Forest, IoT sensors, Matplotlib
+
+[projet.maintenance-predictive.chiffre1]
+~74%
+
+[projet.maintenance-predictive.chiffre1.texte]
+of anomalies detected during the failure period
+
+[projet.maintenance-predictive.chiffre2]
+3 axes
+
+[projet.maintenance-predictive.chiffre2.texte]
+of vibration speed measured
+
+[projet.maintenance-predictive.chiffre3]
+ms
+
+[projet.maintenance-predictive.chiffre3.texte]
+per point analysed, fast enough for real time
+
+[projet.maintenance-predictive.partie1.titre]
+In the field
+
+[projet.maintenance-predictive.partie1.texte]
+A real gas extraction turbine, with a vibration sensor attached to the motor. Failures cost French industry around 22 billion euros a year, and most repairs are done in an emergency. Vibrations reveal most mechanical faults: imbalance, misalignment, a damaged bearing.
+
+[projet.maintenance-predictive.partie2.titre]
+Causing the failure
+
+[projet.maintenance-predictive.partie2.texte]
+We blocked the inlet and the outlet at 50%, 80%, then 100%, and removed one electrical phase. Each scenario leaves its own signature in the vibration speed on three axes.
+
+[projet.maintenance-predictive.partie3.titre]
+Isolating what is not normal
+
+[projet.maintenance-predictive.partie3.texte]
+An Isolation Forest cuts the space at random: a normal point needs many cuts to be isolated, an anomaly only a few. Each measurement gets a score, and anything above 0.6 raises an alert.
+
+[projet.bullies.titre]
+BULLIES
+
+[projet.bullies.sous-titre]
+RPG in Java, a long team project at ENSEEIHT
+
+[projet.bullies.statut]
+
+[projet.bullies.seo]
+BULLIES, a pixel art role-playing game made by a team of five in Java, on an engine written from scratch. Map, rendering and quests.
+
+[projet.bullies.alt]
+BULLIES: the school playground, a wall turned transparent, and the minimap
+
+[projet.bullies.partie1.alt]
+The school hall and the classroom doors
+
+[projet.bullies.partie2.alt]
+Debug mode: collisions in red, the player's hitbox in yellow, a transparent wall
+
+[projet.bullies.partie3.alt]
+A classroom, with the minimap in the top right corner
+
+[projet.bullies.partie4.alt]
+Sprite sheet of the characters in the game
+
+[projet.bullies.resume]
+A pixel art role-playing game set in a primary school, made by a team of five on an engine written from scratch in Java and Swing. As a developer and Product Owner, I was in charge of the map builder, depth rendering, the in-game interface and the quest system.
+
+[projet.bullies.role]
+Developer & Product Owner, team of 5
+
+[projet.bullies.technologies]
+Java, Swing, Object-oriented programming, Git, Sprints
+
+[projet.bullies.chiffre1]
+5
+
+[projet.bullies.chiffre1.texte]
+developers, three iterations from February to May 2026
+
+[projet.bullies.chiffre2]
+6,700
+
+[projet.bullies.chiffre2.texte]
+lines of Java, with no external game engine
+
+[projet.bullies.chiffre3]
+4
+
+[projet.bullies.chiffre3.texte]
+states per quest: waiting, dialogue, choice, done
+
+[projet.bullies.partie1.titre]
+A map you describe
+
+[projet.bullies.partie1.texte]
+I rebuilt the Map Builder: rooms, obstacles and decor are described in a few lines, and merged areas create rooms that are not simple rectangles, like the hall or the playground. Floors, walls and outlines are textured with tilesets.
+
+[projet.bullies.partie2.titre]
+In front, behind
+
+[projet.bullies.partie2.texte]
+Depth sorting (Y-sorting) places the player in front of or behind each element, and walls only become transparent when the player walks behind them. A debug mode (P key) shows collisions in real time, which helped us fix the bugs caused by merging rooms.
+
+[projet.bullies.partie3.titre]
+A minimap that frames itself
+
+[projet.bullies.partie3.texte]
+The floating minimap calculates its own zoom so that the whole school always fits. Rounding left one-pixel cracks between merged rooms: making each room one pixel larger when drawing closed them.
+
+[projet.bullies.partie4.titre]
+Characters and quests
+
+[projet.bullies.partie4.texte]
+I drew the sprite sheet for all the characters, with two animation frames each, loaded from a JSON file. On top of that, a scenario system (waiting, dialogue, choice, done) can be attached to any character: Alex's cheat sheet, or the flower quest with Émilie, Madeleine and Sarah.
+
+[projet.2048.titre]
+2048
+
+[projet.2048.sous-titre]
+First game, for a national coding contest
+
+[projet.2048.statut]
+
+[projet.2048.seo]
+The game 2048, rebuilt from scratch in Python in high school, then in TypeScript. You can play it on this page.
+
+[projet.2048.alt]
+Logo of the 2048 project
+
+[projet.2048.partie1.alt]
+2048 in Python, running in a terminal
+
+[projet.2048.resume]
+The game 2048, rebuilt from scratch in Python in high school, without looking at the original program. It was my first real team project, entered in the Trophées NSI, a French coding contest for high school students. You can play it just below.
+
+[projet.2048.role]
+Programming and ideas, team of three
+
+[projet.2048.technologies]
+Python, Algorithms, Teamwork
+
+[projet.2048.chiffre1]
+3
+
+[projet.2048.chiffre1.texte]
+students, two hours a week
+
+[projet.2048.chiffre2]
+4
+
+[projet.2048.chiffre2.texte]
+movement functions, split into smaller ones
+
+[projet.2048.chiffre3]
+40%
+
+[projet.2048.chiffre3.texte]
+chance of getting a 4, our own house rule
+
+[projet.2048.partie1.titre]
+From the terminal…
+
+[projet.2048.partie1.texte]
+The original version runs in a terminal: a grid formatted to stay readable, the ZQSD keys to play (WASD on a French keyboard), and movement functions split into line handling, addition and shifting.
+
+[projet.2048.partie2.titre]
+The line 1 bug
+
+[projet.2048.partie2.texte]
+At first, only the first line moved. Finding out why the other three were stuck was our first real debugging session, and the best lesson of the project.
+
+[projet.2048.partie3.titre]
+…to the browser
+
+[projet.2048.partie3.texte]
+The same rules, rewritten in TypeScript for this portfolio. Use the arrow keys or WASD on a computer, or swipe on a phone.
+
+[projet.2048.jeu.aide]
+Click on the board · arrow keys, WASD or swipe
+
+[page-projet.retour]
+← Projects
+
+[page-projet.role]
+Role
+
+[page-projet.technologies]
+Technologies
+
+[page-projet.suivant]
+Next project
+
+[telechargement.etiquette]
+Download
+
+[telechargement.bouton]
+Download for Windows
+
+[telechargement.bientot]
+Coming soon
+
+[don.titre]
+Support the project
+
+[don.texte]
+It's free and it will stay free. If you like the tool, you can buy me a coffee: it helps me spend more time on it.
+
+[don.bouton]
+Donate
+
+[don.lien]
+Support me
+
+[apropos.etiquette]
+About
+
+[apropos.texte]
+Outside of code: music, video games, swimming and many hours in Blender. That's often where my project ideas come from.
+
+[apropos.parcours.titre]
+Education
+
+[apropos.parcours1.quand]
+Now
+
+[apropos.parcours1.ou]
+ENSEEIHT, Toulouse
+
+[apropos.parcours1.detail]
+Engineering degree in computer science
+
+[apropos.parcours2.quand]
+Before
+
+[apropos.parcours2.ou]
+Preparatory classes in science
+
+[apropos.parcours2.detail]
+Lycée Thiers, Marseille. Two intensive years of maths, physics and computer science
+
+[apropos.mobilite.titre]
+Study abroad
+
+[apropos.mobilite.texte]
+I would like to spend a semester studying abroad, in Belgium, Germany or Spain. I want to take computer science courses, especially in computer vision and 3D, or in biotechnology or cybersecurity, and discover another way of learning and working.
+
+[apropos.engagement.titre]
+Volunteering
+
+[apropos.engagement.texte]
+I would like to help people in need, for example by taking part in food drives with a charity.
+
+[apropos.outils.titre]
+Tools
+
+[apropos.outils1.groupe]
+Languages
+
+[apropos.outils1.liste]
+Java, C, TypeScript, Python, Rust, SQL, Bash
+
+[apropos.outils2.groupe]
+Web & apps
+
+[apropos.outils2.liste]
+React, Next.js, Tauri, Supabase, Vercel
+
+[apropos.outils3.groupe]
+3D
+
+[apropos.outils3.liste]
+Blender, Modelling, Shading, Lighting, Rendering, Three.js
+
+[contact.etiquette]
+Contact
+
+[contact.titre]
+Shall we talk
+
+[contact.texte]
+Internship, 3D project or just a question: I answer every message.
+
+[contact.pied]
+Made in Toulouse, between Blender and VS Code, with help from Claude
+
+[contact.droits]
+All rights reserved
+
+[contact.mentions]
+Legal and copyright
+
+[mentions.titre]
+Legal and copyright
+
+[mentions.description]
+Publisher, hosting, copyright and personal data for Timothé Montoya's portfolio.
+
+[mentions.partie1.titre]
+Publisher and hosting
+
+[mentions.partie1.texte]
+This personal website is published by Timothé Montoya, who can be reached at the address in the Contact section at the bottom of this page. It is hosted by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+
+[mentions.partie2.titre]
+My work belongs to me
+
+[mentions.partie2.texte]
+The 3D models, renders, films, images, texts and code on this website are © Timothé Montoya, all rights reserved. Being able to see them online does not give anyone the right to copy, modify, share, sell or use them to train an AI. If you would like to use something, please write to me.
+
+[mentions.partie3.titre]
+What belongs to others
+
+[mentions.partie3.texte]
+Some models and renders are non-commercial tributes: the TIE Fighter (Star Wars, Lucasfilm), the Game Boy (Nintendo), and the names, logos and posters visible in a few scenes belong to their owners. Eva Slayer is inspired by Evangelion and by characters from the PS2 era. Some scenes use imported objects or backgrounds.
+
+The Geist, Geist Mono and Doto fonts are under the SIL Open Font License. The recoil measurements in Aimpex come from the apex-recoil project (Apache 2.0 license).
+
+[mentions.partie4.titre]
+Your data
+
+[mentions.partie4.texte]
+This website does not use cookies, does not track visitors and has no forms. The hosting company may keep technical logs, such as IP addresses, for security.

@@ -1,4 +1,9 @@
-import source from "../../TEXTES.txt";
+// « @textes » mène à TEXTES.txt ou TEXTES.en.txt selon la langue construite (voir next.config.ts).
+import source from "@textes";
+
+export type Locale = "fr" | "en";
+/** Langue de cette version du site. Chaque langue est construite à part (scripts/build.mjs). */
+export const locale: Locale = process.env.NEXT_PUBLIC_LOCALE === "en" ? "en" : "fr";
 
 /**
  * Lecture de TEXTES.txt : chaque balise [nom.de.balise] est suivie de son texte,
@@ -37,13 +42,16 @@ function parse(raw: string) {
 
 const texts = parse(source);
 
-/** Texte d'une balise. Une balise absente arrête la construction du site avec un message clair. */
-export function t(key: string): string {
+/**
+ * Texte d'une balise. Une balise absente arrête la construction du site avec un message clair.
+ * `vars` remplace les mots entre accolades : t("aria.accueil", { nom: "Timothé" }).
+ */
+export function t(key: string, vars?: Record<string, string | number>): string {
   const value = texts.get(key);
   if (value === undefined) {
-    throw new Error(`TEXTES.txt : la balise [${key}] est introuvable. Ajoute-la (ou vérifie son orthographe).`);
+    throw new Error(`${locale === "en" ? "TEXTES.en.txt" : "TEXTES.txt"} : la balise [${key}] est introuvable. Ajoute-la (ou vérifie son orthographe).`);
   }
-  return value;
+  return vars ? value.replace(/\{(\w+)\}/g, (all, k) => String(vars[k] ?? all)) : value;
 }
 
 /** Texte d'une balise qui peut être vide (l'élément est alors masqué). */
