@@ -5,7 +5,7 @@ export const site = {
   /** Adresse publique, sans barre à la fin (liens canoniques, plan du site, aperçus). */
   url: "https://timothemontoya.github.io",
   /** Code donné par Google Search Console (balise HTML, valeur de « content »). Vide = rien. */
-  googleVerification: "",
+  googleVerification: "dcIIjqIkF1kwfmjDjK7L45clunvOY8iONt4Q8SJzpRg",
   name: t("site.nom"),
   role: t("site.metier"),
   city: t("site.ville"),
