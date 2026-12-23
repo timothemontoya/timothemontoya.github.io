@@ -909,7 +909,13 @@ Contact
 Shall we talk
 
 [contact.texte]
-Internship, 3D project or just a question: I answer every message.
+I'm looking for an internship from 1 June to 18 September 2027, in video games, 3D or visual effects. If you have a project or just a question, I answer every message too.
+
+[contact.cv]
+Download my resume
+
+[contact.cv.fichier]
+Timothe_Montoya_Resume.pdf
 
 [contact.pied]
 Made in Toulouse, between Blender and VS Code, with help from Claude

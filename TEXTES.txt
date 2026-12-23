@@ -1068,7 +1068,15 @@ Contact
 On en parle
 
 [contact.texte]
-Stage, projet 3D ou simple question : je réponds à tous les messages.
+Je cherche un stage du 1er juin au 18 septembre 2027, dans le jeu vidéo, la 3D ou les effets
+spéciaux. Pour un projet ou une simple question aussi, je réponds à tous les messages.
+
+[contact.cv]
+Télécharger mon CV
+
+# Fichier du CV, dans public/cv/ (sans numéro de téléphone : il est public)
+[contact.cv.fichier]
+CV_Timothe_Montoya.pdf
 
 [contact.pied]
 Conçu à Toulouse, entre Blender et VS Code, avec l'aide de Claude

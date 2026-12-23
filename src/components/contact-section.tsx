@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { t } from "@/content/textes";
+import { asset } from "@/lib/asset";
 import { Typewriter } from "./effects";
 import { Reveal } from "./reveal";
 import { SectionLabel } from "./section-label";
@@ -24,7 +25,7 @@ export function ContactSection() {
           <p className="mt-8 max-w-lg text-lg text-fg-2 text-pretty">
             {t("contact.texte")}
           </p>
-          <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-5">
             {site.links.email ? (
               <a
                 href={`mailto:${site.links.email}`}
@@ -35,6 +36,14 @@ export function ContactSection() {
             ) : (
               <span className="rounded-md border border-dashed border-line px-6 py-3.5 text-sm text-fg-3">Adresse e-mail à ajouter</span>
             )}
+            <a
+              href={asset(`/cv/${t("contact.cv.fichier")}`)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 rounded-md border border-fg bg-ink-0 px-6 py-3.5 text-sm font-medium text-fg transition-colors duration-300 hover:border-accent hover:text-accent"
+            >
+              {t("contact.cv")} <span aria-hidden>↓</span>
+            </a>
             <ul className="label flex flex-wrap gap-x-8 gap-y-4 text-fg-2">
               {links.map((l) => (
                 <li key={l.label}>

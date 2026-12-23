@@ -102,8 +102,12 @@ body {
 /* Petit texte posé directement sur le décor : une bande couleur papier derrière lui, comme une
    étiquette imprimée, pour qu'il se lise aussi sur les taches les plus denses. */
 @utility strip {
+  /* Sur plusieurs lignes, la bande d'une ligne ne doit pas recouvrir la précédente :
+     l'interligne est plus grand que la hauteur de la bande. */
+  line-height: 1.85;
+  margin-inline: -0.35em;
+  padding: 0.12em 0.35em;
   background: var(--ink-0);
-  box-shadow: 0 0 0 0.35em var(--ink-0);
   border-radius: 1px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
