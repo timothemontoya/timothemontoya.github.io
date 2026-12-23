@@ -277,12 +277,6 @@ Planète low poly
 [modele.terre.legende]
 Une petite planète en low poly : continents facettés, sapins, rochers et nuages.
 
-[modele.chateau.nom]
-Château de sable
-
-[modele.chateau.legende]
-Petite scène en modélisation polygonale : tours, créneaux, seau.
-
 [modele.epee.nom]
 Épée
 

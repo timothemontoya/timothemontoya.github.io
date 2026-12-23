@@ -94,13 +94,6 @@ export const models: Model[] = ([
     key: "#9fd4ff",
   },
   {
-    slug: "chateau",
-    file: "/models/chateau_de_sable.glb",
-    year: 2024,
-    rotation: [0.2, -0.4, 0],
-    key: "#ffc27a",
-  },
-  {
     slug: "epee",
     file: "/models/epee.glb",
     year: 2024,

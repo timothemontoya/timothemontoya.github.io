@@ -231,12 +231,6 @@ Low poly planet
 [modele.terre.legende]
 A small low poly planet with faceted continents, pine trees, rocks and clouds.
 
-[modele.chateau.nom]
-Sandcastle
-
-[modele.chateau.legende]
-Small polygonal scene with towers, battlements and a bucket.
-
 [modele.epee.nom]
 Sword
 

@@ -4,6 +4,8 @@ import { t } from "./textes";
 export const site = {
   /** Adresse publique, sans barre à la fin (liens canoniques, plan du site, aperçus). */
   url: "https://timothemontoya.github.io",
+  /** Code donné par Google Search Console (balise HTML, valeur de « content »). Vide = rien. */
+  googleVerification: "",
   name: t("site.nom"),
   role: t("site.metier"),
   city: t("site.ville"),

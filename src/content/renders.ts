@@ -38,7 +38,7 @@ const withText = (r: RenderData): Render => ({ ...r, title: t(`rendu.${r.id}.tit
  * Rendus mis en avant dans le carrousel en spirale (leur `id`, dans l'ordre d'apparition).
  * Tous les rendus restent visibles dans la frise « Évolution ».
  */
-export const spiral = ["unit218", "evaslayer", "nebuleuse", "seuil", "chambre", "chaudron", "egouts", "liminal", "gameboy"];
+export const spiral = ["unit218", "evaslayer", "nebuleuse", "seuil", "chambre", "chaudron", "egouts", "liminal", "comptoir", "gameboy"];
 
 /** Format large du film (1920 × 804). */
 const CINE = 1920 / 804;

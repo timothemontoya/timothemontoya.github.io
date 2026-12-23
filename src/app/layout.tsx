@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   description: t("seo.description"),
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  verification: site.googleVerification ? { google: site.googleVerification } : undefined,
   // Nom sous l'icône quand le site est ajouté à l'écran d'accueil de l'iPhone
   // (l'icône elle-même : app/apple-icon.png).
   appleWebApp: { title: site.name, statusBarStyle: "default" },
